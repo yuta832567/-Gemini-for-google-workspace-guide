@@ -1,0 +1,2952 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gemini for Google Workspace 機能・制約まとめ｜2026年6月版</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@400;500;600;700&family=Noto+Sans+JP:wght@300;400;500;600;700&family=DM+Sans:wght@400;500;600;700&family=DM+Serif+Display&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #ffffff;
+    --bg-alt: #f7f8fa;
+    --bg-soft: #fafbfc;
+    --ink: #0c1525;
+    --ink-sub: #3b4656;
+    --ink-soft: #5e6b7d;
+    --ink-light: #8c97a8;
+    --line: #e4e8ee;
+    --line-strong: #cfd6e0;
+    --line-soft: #eef1f5;
+    --navy: #1a3a5f;
+    --navy-deep: #0f2542;
+    --blue: #2563a5;
+    --blue-soft: #e8f1f9;
+    --blue-pale: #f3f8fc;
+    --gold: #b18a3e;
+    --gold-soft: #f7f1e3;
+    --green: #2d7a3f;
+    --green-soft: #e7f4ea;
+    --red: #b83838;
+    --red-soft: #fbecec;
+    --amber: #b8861f;
+    --amber-soft: #fcf3dd;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: "Noto Sans JP", sans-serif;
+    line-height: 1.82;
+    font-feature-settings: "palt";
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+  .container { max-width: 1120px; margin: 0 auto; padding: 48px 44px 140px; }
+
+  /* ================================ */
+  /* MASTHEAD / HERO */
+  /* ================================ */
+  .masthead {
+    padding: 48px 0 40px;
+    border-bottom: 2px solid var(--navy);
+    position: relative;
+  }
+  .masthead::before {
+    content: "";
+    position: absolute;
+    bottom: -2px;
+    left: 0;
+    width: 120px;
+    height: 2px;
+    background: var(--gold);
+  }
+  .pub-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 40px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid var(--line);
+    font-family: "DM Sans", sans-serif;
+    font-size: 11px;
+    letter-spacing: 0.22em;
+    color: var(--ink-light);
+    text-transform: uppercase;
+  }
+  .pub-meta .brand {
+    color: var(--navy);
+    font-weight: 600;
+  }
+  .issue {
+    color: var(--ink-sub);
+    font-weight: 500;
+  }
+
+  /* Browser-only badge */
+  .browser-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 14px;
+    background: var(--navy);
+    color: #fff;
+    font-family: "DM Sans", sans-serif;
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    font-weight: 600;
+    text-transform: uppercase;
+    border-radius: 2px;
+    margin-bottom: 24px;
+  }
+  .browser-badge::before {
+    content: "";
+    width: 6px;
+    height: 6px;
+    background: var(--gold);
+    border-radius: 50%;
+  }
+
+  .eyebrow {
+    font-family: "DM Sans", sans-serif;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.3em;
+    color: var(--blue);
+    text-transform: uppercase;
+    margin-bottom: 28px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+  .eyebrow::before {
+    content: "";
+    width: 32px;
+    height: 1px;
+    background: var(--blue);
+  }
+  h1 {
+    font-family: "Noto Serif JP", serif;
+    font-size: clamp(38px, 5.5vw, 60px);
+    font-weight: 500;
+    line-height: 1.18;
+    letter-spacing: -0.02em;
+    margin-bottom: 24px;
+    color: var(--ink);
+  }
+  h1 .sub-en {
+    display: block;
+    font-family: "DM Serif Display", serif;
+    font-size: 0.38em;
+    letter-spacing: 0.02em;
+    color: var(--blue);
+    margin-bottom: 14px;
+    font-weight: 400;
+  }
+  .hero-lede {
+    font-family: "Noto Serif JP", serif;
+    font-size: clamp(17px, 1.9vw, 20px);
+    color: var(--ink-sub);
+    max-width: 820px;
+    line-height: 1.7;
+    font-weight: 400;
+  }
+  .hero-desc {
+    font-size: 15px;
+    color: var(--ink-soft);
+    margin-top: 14px;
+    max-width: 800px;
+    line-height: 1.85;
+  }
+
+  /* Scope box */
+  .scope {
+    margin-top: 40px;
+    padding: 28px 32px;
+    background: var(--bg-alt);
+    border: 1px solid var(--line);
+    border-left: 4px solid var(--navy);
+    border-radius: 2px;
+  }
+  .scope-title {
+    font-family: "DM Sans", sans-serif;
+    font-size: 11px;
+    letter-spacing: 0.22em;
+    color: var(--navy);
+    font-weight: 700;
+    text-transform: uppercase;
+    margin-bottom: 14px;
+  }
+  .scope-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 22px;
+  }
+  .scope-item strong {
+    display: block;
+    font-family: "Noto Serif JP", serif;
+    font-size: 13px;
+    color: var(--navy);
+    font-weight: 600;
+    margin-bottom: 4px;
+  }
+  .scope-item span {
+    font-size: 12.5px;
+    color: var(--ink-sub);
+    line-height: 1.6;
+  }
+  @media (max-width: 900px) {
+    .scope-grid { grid-template-columns: repeat(2, 1fr); gap: 18px; }
+  }
+  @media (max-width: 640px) {
+    .scope-grid { grid-template-columns: 1fr; gap: 14px; }
+  }
+
+  /* ================================ */
+  /* TOC */
+  /* ================================ */
+  .toc {
+    margin: 60px 0 40px;
+    padding: 40px 44px;
+    background: var(--bg);
+    border: 1px solid var(--line);
+    border-radius: 2px;
+  }
+  .toc-subtitle {
+    font-family: "DM Sans", sans-serif;
+    font-size: 11px;
+    letter-spacing: 0.26em;
+    color: var(--blue);
+    font-weight: 600;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+    text-align: center;
+  }
+  .toc-title {
+    font-family: "Noto Serif JP", serif;
+    font-size: 26px;
+    font-weight: 500;
+    color: var(--ink);
+    margin-bottom: 30px;
+    text-align: center;
+    letter-spacing: -0.01em;
+  }
+  .toc-list {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 4px 36px;
+  }
+  .toc-item {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 10px 0;
+    border-bottom: 1px dashed var(--line);
+    font-size: 14px;
+  }
+  .toc-item a {
+    color: var(--ink);
+    text-decoration: none;
+    flex: 1;
+    transition: color 0.2s;
+    font-weight: 500;
+  }
+  .toc-item a:hover { color: var(--blue); }
+  .toc-num {
+    font-family: "DM Serif Display", serif;
+    font-size: 15px;
+    color: var(--gold);
+    min-width: 28px;
+    letter-spacing: 0.02em;
+  }
+  .toc-tag {
+    font-family: "DM Sans", sans-serif;
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    color: var(--ink-light);
+    text-transform: uppercase;
+  }
+  @media (max-width: 720px) { .toc-list { grid-template-columns: 1fr; } }
+
+  /* ================================ */
+  /* SECTION HEADERS */
+  /* ================================ */
+  section { margin-top: 96px; scroll-margin-top: 28px; }
+
+  .section-head {
+    display: flex;
+    align-items: baseline;
+    gap: 18px;
+    margin-bottom: 18px;
+    padding-bottom: 18px;
+    border-bottom: 2px solid var(--ink);
+    position: relative;
+  }
+  .section-head::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -2px;
+    width: 64px;
+    height: 2px;
+    background: var(--gold);
+  }
+  .section-num {
+    font-family: "DM Serif Display", serif;
+    font-size: 20px;
+    color: var(--gold);
+    letter-spacing: 0.04em;
+    flex-shrink: 0;
+  }
+  .section-tag {
+    font-family: "DM Sans", sans-serif;
+    font-size: 11px;
+    color: var(--ink-light);
+    letter-spacing: 0.22em;
+    font-weight: 600;
+    text-transform: uppercase;
+    margin-left: auto;
+  }
+  h2 {
+    font-family: "Noto Serif JP", serif;
+    font-size: clamp(26px, 3.2vw, 34px);
+    font-weight: 500;
+    line-height: 1.32;
+    margin-bottom: 16px;
+    letter-spacing: -0.015em;
+    color: var(--ink);
+  }
+  .lede {
+    font-size: 15.5px;
+    color: var(--ink-sub);
+    margin-bottom: 36px;
+    max-width: 860px;
+    line-height: 1.9;
+  }
+  h3 {
+    font-family: "Noto Serif JP", serif;
+    font-size: 19px;
+    font-weight: 600;
+    margin: 44px 0 16px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: var(--ink);
+    letter-spacing: -0.005em;
+  }
+  h3::before {
+    content: "";
+    width: 4px;
+    height: 20px;
+    background: var(--navy);
+    display: inline-block;
+    flex-shrink: 0;
+  }
+  h4 {
+    font-family: "Noto Serif JP", serif;
+    font-size: 15px;
+    font-weight: 600;
+    margin: 22px 0 10px;
+    color: var(--ink);
+  }
+  p {
+    margin-bottom: 14px;
+    color: var(--ink-sub);
+    font-size: 15px;
+    line-height: 1.88;
+  }
+
+  /* ================================ */
+  /* TOOL HERO */
+  /* ================================ */
+  .tool-hero {
+    background: linear-gradient(180deg, var(--bg-soft) 0%, var(--bg) 100%);
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    padding: 32px 36px;
+    margin: 24px 0 36px;
+    position: relative;
+  }
+  .tool-hero::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 4px;
+    height: 100%;
+    background: var(--navy);
+    border-radius: 2px 0 0 2px;
+  }
+  .tool-hero-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 28px;
+  }
+  .tool-hero-item {
+    border-left: 1px solid var(--line);
+    padding-left: 22px;
+  }
+  .tool-hero-item:first-child {
+    border-left: none;
+    padding-left: 0;
+  }
+  .th-label {
+    font-family: "DM Sans", sans-serif;
+    font-size: 10.5px;
+    letter-spacing: 0.18em;
+    color: var(--ink-light);
+    font-weight: 600;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+  .th-value {
+    font-size: 13.5px;
+    color: var(--ink-sub);
+    line-height: 1.65;
+  }
+  .th-value strong {
+    color: var(--navy);
+    font-weight: 600;
+  }
+  @media (max-width: 720px) {
+    .tool-hero-grid { grid-template-columns: 1fr; gap: 16px; }
+    .tool-hero-item { border-left: none; border-top: 1px solid var(--line); padding-left: 0; padding-top: 14px; }
+    .tool-hero-item:first-child { border-top: none; padding-top: 0; }
+  }
+
+  /* ================================ */
+  /* UI STEPS — new signature component */
+  /* ================================ */
+  .ui-steps {
+    background: var(--bg);
+    border: 1px solid var(--line);
+    border-radius: 3px;
+    margin: 24px 0;
+    overflow: hidden;
+  }
+  .ui-steps-header {
+    background: var(--navy);
+    color: #fff;
+    padding: 14px 22px;
+    font-family: "DM Sans", sans-serif;
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .ui-steps-header::before {
+    content: "▸";
+    color: var(--gold);
+    font-size: 13px;
+  }
+  .ui-steps-body {
+    padding: 20px 26px;
+  }
+  .ui-step-block {
+    margin-bottom: 18px;
+  }
+  .ui-step-block:last-child { margin-bottom: 0; }
+  .ui-step-title {
+    font-family: "Noto Serif JP", serif;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--navy);
+    margin-bottom: 10px;
+    padding-bottom: 8px;
+    border-bottom: 1px dashed var(--line);
+  }
+  .ui-step-flow {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+    font-size: 13px;
+    color: var(--ink-sub);
+    line-height: 1.8;
+  }
+  .ui-path {
+    display: inline-flex;
+    align-items: center;
+    padding: 3px 10px;
+    background: var(--bg-alt);
+    border: 1px solid var(--line);
+    border-radius: 3px;
+    font-family: "DM Sans", sans-serif;
+    font-size: 12px;
+    color: var(--navy);
+    font-weight: 600;
+    white-space: nowrap;
+  }
+  .ui-arrow {
+    color: var(--gold);
+    font-family: "DM Serif Display", serif;
+    font-size: 14px;
+    font-weight: 700;
+    margin: 0 2px;
+  }
+  .ui-note {
+    display: block;
+    margin-top: 8px;
+    font-size: 12.5px;
+    color: var(--ink-light);
+    padding-left: 14px;
+    border-left: 2px solid var(--line-strong);
+    line-height: 1.65;
+  }
+
+  /* ================================ */
+  /* CAN / CANNOT */
+  /* ================================ */
+  .capability {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin: 28px 0;
+  }
+  .cap-card {
+    background: var(--bg);
+    border: 1px solid var(--line);
+    border-radius: 3px;
+    padding: 26px 28px;
+    position: relative;
+  }
+  .cap-card.can {
+    border-top: 3px solid var(--green);
+  }
+  .cap-card.cannot {
+    border-top: 3px solid var(--red);
+  }
+  .cap-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 16px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--line);
+  }
+  .cap-icon {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-family: "DM Serif Display", serif;
+    font-size: 16px;
+    flex-shrink: 0;
+  }
+  .cap-icon.can {
+    background: var(--green-soft);
+    color: var(--green);
+  }
+  .cap-icon.cannot {
+    background: var(--red-soft);
+    color: var(--red);
+  }
+  .cap-title {
+    font-family: "Noto Serif JP", serif;
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--ink);
+  }
+  .cap-title.can { color: var(--green); }
+  .cap-title.cannot { color: var(--red); }
+  .cap-list {
+    list-style: none;
+    padding: 0;
+  }
+  .cap-list li {
+    padding: 9px 0 9px 22px;
+    border-bottom: 1px dashed var(--line);
+    font-size: 13.5px;
+    color: var(--ink-sub);
+    line-height: 1.7;
+    position: relative;
+  }
+  .cap-list li:last-child { border-bottom: none; }
+  .cap-list.can li::before {
+    content: "✓";
+    position: absolute;
+    left: 0;
+    top: 9px;
+    color: var(--green);
+    font-weight: 700;
+    font-size: 14px;
+  }
+  .cap-list.cannot li::before {
+    content: "✕";
+    position: absolute;
+    left: 0;
+    top: 9px;
+    color: var(--red);
+    font-weight: 700;
+    font-size: 13px;
+  }
+  .cap-list li strong {
+    color: var(--ink);
+    font-weight: 600;
+  }
+  @media (max-width: 720px) { .capability { grid-template-columns: 1fr; } }
+
+  /* ================================ */
+  /* CHAT BOX */
+  /* ================================ */
+  .chat-box {
+    background: linear-gradient(180deg, var(--blue-pale) 0%, var(--bg) 100%);
+    border: 1px solid var(--line);
+    border-left: 4px solid var(--blue);
+    border-radius: 2px;
+    padding: 28px 32px;
+    margin: 28px 0;
+  }
+  .chat-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 18px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid var(--line);
+  }
+  .chat-badge {
+    font-family: "DM Sans", sans-serif;
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    color: #fff;
+    background: var(--blue);
+    padding: 4px 10px;
+    font-weight: 600;
+    text-transform: uppercase;
+    border-radius: 2px;
+  }
+  .chat-title {
+    font-family: "Noto Serif JP", serif;
+    font-size: 17px;
+    font-weight: 600;
+    color: var(--ink);
+    letter-spacing: -0.005em;
+  }
+  .chat-ex {
+    background: var(--bg);
+    border: 1px solid var(--line);
+    padding: 14px 18px;
+    border-radius: 2px;
+    font-size: 13.5px;
+    color: var(--ink-sub);
+    margin: 10px 0;
+    font-family: "Noto Sans JP", sans-serif;
+    line-height: 1.65;
+    position: relative;
+  }
+  .chat-ex::before {
+    content: "💬";
+    font-size: 10px;
+    margin-right: 8px;
+    opacity: 0.5;
+  }
+  .chat-ex strong { color: var(--ink); font-weight: 600; }
+
+  /* ================================ */
+  /* CALLOUTS */
+  /* ================================ */
+  .callout {
+    background: var(--bg);
+    border-left: 3px solid var(--blue);
+    padding: 20px 26px;
+    margin: 22px 0;
+    border-radius: 0 2px 2px 0;
+  }
+  .callout.warn { border-left-color: var(--red); background: var(--red-soft); }
+  .callout.note { border-left-color: var(--amber); background: var(--amber-soft); }
+  .callout.tip { border-left-color: var(--green); background: var(--green-soft); }
+  .callout.info { border-left-color: var(--blue); background: var(--blue-soft); }
+  .callout .c-title {
+    font-family: "Noto Serif JP", serif;
+    font-weight: 600;
+    font-size: 14px;
+    margin-bottom: 8px;
+    letter-spacing: -0.005em;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .callout.warn .c-title { color: var(--red); }
+  .callout.tip .c-title { color: var(--green); }
+  .callout.note .c-title { color: var(--amber); }
+  .callout.info .c-title { color: var(--blue); }
+  .callout .c-title::before {
+    content: "";
+    width: 6px;
+    height: 6px;
+    background: currentColor;
+    display: inline-block;
+    transform: rotate(45deg);
+  }
+  .callout p {
+    margin-bottom: 6px;
+    font-size: 13.5px;
+    color: var(--ink);
+    line-height: 1.78;
+  }
+  .callout p:last-child { margin-bottom: 0; }
+  .callout p strong { color: var(--ink); font-weight: 600; }
+
+  /* ================================ */
+  /* GLOSSARY */
+  /* ================================ */
+  .glossary {
+    background: var(--bg-alt);
+    border: 1px solid var(--line);
+    padding: 18px 22px;
+    margin: 18px 0 24px;
+    font-size: 13.5px;
+    border-radius: 2px;
+    position: relative;
+  }
+  .glossary::before {
+    content: "用語";
+    position: absolute;
+    top: -10px;
+    left: 16px;
+    background: var(--bg-alt);
+    padding: 0 8px;
+    font-family: "DM Sans", sans-serif;
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    color: var(--blue);
+    font-weight: 700;
+    text-transform: uppercase;
+  }
+  .glossary strong {
+    color: var(--ink);
+    font-size: 14.5px;
+    display: block;
+    margin-bottom: 6px;
+    font-family: "Noto Serif JP", serif;
+    font-weight: 600;
+  }
+  .glossary .def {
+    color: var(--ink-sub);
+    line-height: 1.78;
+  }
+  .glossary .ex {
+    color: var(--ink-light);
+    font-size: 12.5px;
+    margin-top: 6px;
+    line-height: 1.65;
+    padding-left: 12px;
+    border-left: 2px solid var(--blue);
+    opacity: 0.9;
+  }
+
+  /* ================================ */
+  /* KEY NUMBERS */
+  /* ================================ */
+  .key-numbers {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 12px;
+    margin: 24px 0;
+  }
+  .kn-card {
+    background: var(--bg);
+    border: 1px solid var(--line);
+    border-radius: 3px;
+    padding: 22px 20px;
+    text-align: center;
+  }
+  .kn-label {
+    font-family: "DM Sans", sans-serif;
+    font-size: 10.5px;
+    letter-spacing: 0.15em;
+    color: var(--ink-light);
+    text-transform: uppercase;
+    margin-bottom: 10px;
+    font-weight: 600;
+  }
+  .kn-num {
+    font-family: "DM Serif Display", serif;
+    font-size: 32px;
+    color: var(--navy);
+    line-height: 1.05;
+    margin-bottom: 4px;
+    letter-spacing: -0.02em;
+  }
+  .kn-num .unit {
+    font-size: 13px;
+    color: var(--ink-light);
+    font-weight: 400;
+    font-family: "Noto Sans JP", sans-serif;
+    margin-left: 3px;
+  }
+  .kn-caption {
+    font-size: 11px;
+    color: var(--ink-light);
+    line-height: 1.5;
+    margin-top: 6px;
+  }
+
+  /* ================================ */
+  /* CONSTRAINT LIST */
+  /* ================================ */
+  .constraint-list {
+    background: var(--bg);
+    border: 1px solid var(--line);
+    border-radius: 3px;
+    overflow: hidden;
+    margin: 24px 0;
+  }
+  .constraint-row {
+    display: grid;
+    grid-template-columns: 200px 1fr;
+    padding: 16px 24px;
+    border-bottom: 1px solid var(--line-soft);
+    font-size: 14px;
+  }
+  .constraint-row:last-child { border-bottom: none; }
+  .constraint-row:nth-child(even) { background: var(--bg-soft); }
+  .cr-label {
+    font-family: "Noto Serif JP", serif;
+    font-weight: 600;
+    color: var(--navy);
+    font-size: 13.5px;
+  }
+  .cr-value {
+    color: var(--ink-sub);
+    line-height: 1.75;
+    font-size: 13.5px;
+  }
+  .cr-value strong { color: var(--ink); font-weight: 600; }
+  @media (max-width: 720px) {
+    .constraint-row { grid-template-columns: 1fr; gap: 4px; }
+  }
+
+  /* ================================ */
+  /* TAGS */
+  /* ================================ */
+  .tag {
+    display: inline-block;
+    padding: 2px 9px;
+    border-radius: 3px;
+    font-size: 10.5px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    margin-right: 4px;
+    font-family: "DM Sans", sans-serif;
+  }
+  .tag-new { background: var(--blue); color: #fff; }
+  .tag-beta { background: var(--amber); color: #fff; }
+  .tag-jp { background: var(--green-soft); color: var(--green); }
+  .tag-en { background: var(--blue-soft); color: var(--blue); }
+  .tag-update { background: var(--navy); color: #fff; }
+
+  /* NEW badge for tool chips */
+  .tc-badge {
+    position: absolute;
+    top: 6px;
+    right: 6px;
+    background: var(--red);
+    color: #fff;
+    font-family: "DM Sans", sans-serif;
+    font-size: 9px;
+    letter-spacing: 0.08em;
+    font-weight: 700;
+    padding: 2px 6px;
+    border-radius: 2px;
+    text-transform: uppercase;
+  }
+
+  /* "Updated" inline marker */
+  .updated-marker {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    background: linear-gradient(90deg, #fff5e6, #fff9f0);
+    border: 1px solid #f0d8a0;
+    padding: 2px 9px;
+    border-radius: 100px;
+    font-family: "DM Sans", sans-serif;
+    font-size: 10px;
+    color: #8a5e1a;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-left: 8px;
+    vertical-align: middle;
+  }
+  .updated-marker::before {
+    content: "✦";
+    color: var(--gold);
+    font-size: 10px;
+  }
+
+  /* ================================ */
+  /* WHAT'S NEW HIGHLIGHT BOX */
+  /* ================================ */
+  .whats-new {
+    margin: 56px 0 32px;
+    border: 2px solid var(--gold);
+    border-radius: 4px;
+    background: linear-gradient(180deg, #fffbf2 0%, #fff 100%);
+    overflow: hidden;
+    position: relative;
+  }
+  .whats-new-header {
+    background: var(--gold);
+    color: #fff;
+    padding: 18px 32px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .whats-new-header h3 {
+    margin: 0;
+    color: #fff;
+    font-size: 18px;
+    font-family: "Noto Serif JP", serif;
+    font-weight: 600;
+  }
+  .whats-new-header h3::before { display: none; }
+  .whats-new-period {
+    font-family: "DM Sans", sans-serif;
+    font-size: 11px;
+    letter-spacing: 0.15em;
+    color: rgba(255, 255, 255, 0.85);
+    font-weight: 600;
+    text-transform: uppercase;
+  }
+  .whats-new-body {
+    padding: 28px 32px;
+  }
+  .whats-new-intro {
+    font-size: 13.5px;
+    color: var(--ink-sub);
+    line-height: 1.85;
+    margin-bottom: 22px;
+    max-width: 760px;
+  }
+  .updates-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 14px;
+  }
+  .update-item {
+    background: var(--bg);
+    border: 1px solid var(--line);
+    border-left: 3px solid var(--gold);
+    padding: 16px 18px;
+    border-radius: 2px;
+    transition: border-color 0.2s, transform 0.2s;
+  }
+  .update-item:hover {
+    border-color: var(--navy);
+    transform: translateX(2px);
+  }
+  .update-date {
+    font-family: "DM Sans", sans-serif;
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    color: var(--gold);
+    font-weight: 700;
+    text-transform: uppercase;
+    margin-bottom: 4px;
+  }
+  .update-tool {
+    font-family: "DM Sans", sans-serif;
+    font-size: 9.5px;
+    letter-spacing: 0.1em;
+    color: var(--navy);
+    font-weight: 700;
+    background: var(--bg-alt);
+    padding: 1px 7px;
+    border-radius: 100px;
+    margin-left: 6px;
+    text-transform: uppercase;
+  }
+  .update-title {
+    font-family: "Noto Serif JP", serif;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--ink);
+    margin-bottom: 5px;
+    line-height: 1.45;
+  }
+  .update-desc {
+    font-size: 12.5px;
+    color: var(--ink-sub);
+    line-height: 1.65;
+  }
+  @media (max-width: 720px) {
+    .updates-grid { grid-template-columns: 1fr; }
+    .whats-new-header { padding: 14px 20px; }
+    .whats-new-body { padding: 22px 20px; }
+  }
+
+  /* ================================ */
+  /* TOOLS QUICK NAV */
+  /* ================================ */
+  .tools-overview {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 8px;
+    margin: 32px 0;
+  }
+  .tool-chip {
+    text-align: center;
+    padding: 20px 10px;
+    background: var(--bg);
+    border: 1px solid var(--line);
+    border-radius: 2px;
+    text-decoration: none;
+    color: var(--ink);
+    transition: all 0.2s;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    position: relative;
+  }
+  .tool-chip:hover {
+    border-color: var(--navy);
+    background: var(--bg-alt);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(12, 21, 37, 0.06);
+  }
+  .tool-chip .tc-num {
+    font-family: "DM Serif Display", serif;
+    font-size: 16px;
+    color: var(--gold);
+    letter-spacing: 0.02em;
+  }
+  .tool-chip .tc-name {
+    font-family: "Noto Serif JP", serif;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--navy);
+    line-height: 1.3;
+  }
+  .tool-chip .tc-sub {
+    font-size: 10.5px;
+    color: var(--ink-light);
+    line-height: 1.3;
+  }
+  @media (max-width: 980px) {
+    .tools-overview { grid-template-columns: repeat(4, 1fr); }
+  }
+  @media (max-width: 640px) {
+    .tools-overview { grid-template-columns: repeat(2, 1fr); }
+  }
+
+  /* ================================ */
+  /* COMMON CONDITIONS BOX */
+  /* ================================ */
+  .common-box {
+    background: linear-gradient(135deg, var(--navy) 0%, var(--navy-deep) 100%);
+    color: #fff;
+    padding: 48px 44px;
+    border-radius: 4px;
+    margin: 48px 0;
+    position: relative;
+    overflow: hidden;
+  }
+  .common-box::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 240px;
+    height: 240px;
+    background: radial-gradient(circle, rgba(177, 138, 62, 0.15) 0%, transparent 70%);
+  }
+  .common-label {
+    font-family: "DM Sans", sans-serif;
+    font-size: 11px;
+    letter-spacing: 0.22em;
+    color: var(--gold);
+    font-weight: 700;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+  }
+  .common-title {
+    font-family: "Noto Serif JP", serif;
+    font-size: 28px;
+    font-weight: 500;
+    margin-bottom: 10px;
+    line-height: 1.3;
+    letter-spacing: -0.01em;
+  }
+  .common-desc {
+    font-size: 14px;
+    color: rgba(255, 255, 255, 0.75);
+    max-width: 700px;
+    line-height: 1.85;
+    margin-bottom: 32px;
+  }
+  .common-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 18px;
+    position: relative;
+    z-index: 1;
+  }
+  .common-item {
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    padding: 22px 26px;
+    border-radius: 3px;
+    backdrop-filter: blur(10px);
+  }
+  .common-item-head {
+    font-family: "Noto Serif JP", serif;
+    font-size: 15px;
+    font-weight: 600;
+    margin-bottom: 8px;
+    color: #fff;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .common-item-head::before {
+    content: "";
+    width: 6px;
+    height: 6px;
+    background: var(--gold);
+    transform: rotate(45deg);
+  }
+  .common-item p {
+    font-size: 13px;
+    color: rgba(255, 255, 255, 0.7);
+    line-height: 1.75;
+    margin: 0;
+  }
+  .common-item p strong {
+    color: #fff;
+    font-weight: 600;
+  }
+  @media (max-width: 720px) {
+    .common-grid { grid-template-columns: 1fr; }
+    .common-box { padding: 36px 28px; }
+  }
+
+  /* ================================ */
+  /* SUMMARY BOX */
+  /* ================================ */
+  .summary-box {
+    background: var(--bg-alt);
+    border: 1px solid var(--line);
+    padding: 22px 28px;
+    margin: 32px 0 0;
+    border-radius: 2px;
+    position: relative;
+  }
+  .summary-box::before {
+    content: "要点";
+    position: absolute;
+    top: -12px;
+    left: 20px;
+    background: var(--navy);
+    color: #fff;
+    padding: 4px 12px;
+    font-family: "DM Sans", sans-serif;
+    font-size: 10px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    font-weight: 700;
+    border-radius: 2px;
+  }
+  .summary-box p {
+    font-size: 14.5px;
+    color: var(--ink);
+    margin: 0;
+    line-height: 1.85;
+  }
+  .summary-box p strong { color: var(--navy); font-weight: 600; }
+
+  /* ================================ */
+  /* FOOTER */
+  /* ================================ */
+  footer {
+    margin-top: 140px;
+    padding-top: 40px;
+    border-top: 2px solid var(--navy);
+    font-size: 12.5px;
+    color: var(--ink-light);
+    line-height: 1.9;
+    position: relative;
+  }
+  footer::after {
+    content: "";
+    position: absolute;
+    top: -2px;
+    left: 0;
+    width: 120px;
+    height: 2px;
+    background: var(--gold);
+  }
+  footer strong {
+    color: var(--ink);
+    font-family: "Noto Serif JP", serif;
+    font-size: 15px;
+    font-weight: 600;
+    display: block;
+    margin-bottom: 10px;
+  }
+  .sources {
+    margin-top: 14px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4px 32px;
+    list-style: none;
+  }
+  .sources li {
+    margin-bottom: 3px;
+    font-size: 12px;
+    padding-left: 14px;
+    position: relative;
+  }
+  .sources li::before {
+    content: "▸";
+    position: absolute;
+    left: 0;
+    color: var(--gold);
+  }
+  .footer-meta {
+    margin-top: 28px;
+    padding-top: 18px;
+    border-top: 1px solid var(--line-soft);
+    display: flex;
+    justify-content: space-between;
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    color: var(--ink-light);
+    font-family: "DM Sans", sans-serif;
+    text-transform: uppercase;
+  }
+  @media (max-width: 720px) {
+    .sources { grid-template-columns: 1fr; }
+    .footer-meta { flex-direction: column; gap: 6px; }
+  }
+
+  /* Inline helpers */
+  .inline-note {
+    display: inline-block;
+    font-size: 11px;
+    color: var(--ink-light);
+    padding: 1px 8px;
+    background: var(--bg-alt);
+    border-radius: 100px;
+    margin-left: 6px;
+    font-weight: 500;
+    font-family: "DM Sans", sans-serif;
+  }
+</style>
+</head>
+<body>
+<div class="container">
+
+<!-- ============================================================= -->
+<!-- MASTHEAD -->
+<!-- ============================================================= -->
+<header class="masthead">
+  <div class="pub-meta">
+    <span class="brand">AI LABO · WORKSPACE REFERENCE</span>
+    <span class="issue">No. 04 / 2026</span>
+  </div>
+  <div class="browser-badge">BROWSER ONLY — ブラウザ版限定の機能解説</div>
+  <div class="eyebrow">GEMINI FOR GOOGLE WORKSPACE</div>
+  <h1>
+    <span class="sub-en">Google Workspace with Gemini</span>
+    ツール別 機能・制約まとめ
+  </h1>
+  <p class="hero-lede">Google Workspace の7つのツールに搭載された Gemini 機能を、できること・できないこと・UI 操作手順・制約の4軸で整理。2026年6月13日時点の最新情報を反映しています。</p>
+  <p class="hero-desc">顧客提案・社内研修・導入検討時の判断材料として活用できる、最新情報を網羅した実務リファレンスです。Business Standard ライセンス付与済みを前提とし、<strong>ブラウザ版（PC Web）で利用できる機能のみ</strong>を厳選して掲載しています。<strong>2026年4月以降に追加された Workspace Intelligence、Gemini 3.5 Flash、Ask Gemini in Meet、NotebookLM Drive 同期</strong>などの主要アップデートも網羅しました。</p>
+
+  <div class="scope">
+    <div class="scope-title">本資料の対象範囲</div>
+    <div class="scope-grid">
+      <div class="scope-item">
+        <strong>対象ライセンス</strong>
+        <span>Business Standard 付与済み前提。他プランの情報は含みません。</span>
+      </div>
+      <div class="scope-item">
+        <strong>対象プラットフォーム</strong>
+        <span>PC ブラウザ（Chrome/Edge 等）版のみ。モバイルアプリは対象外。</span>
+      </div>
+      <div class="scope-item">
+        <strong>取り扱うツール</strong>
+        <span>ドキュメント／スプレッドシート／スライド／Gmail／NotebookLM／Meet／Forms の全7種。</span>
+      </div>
+      <div class="scope-item">
+        <strong>情報の鮮度</strong>
+        <span>Google 公式ヘルプ・公式ブログを参照した2026年6月13日時点の最新情報。</span>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- ============================================================= -->
+<!-- WHAT'S NEW (April → June 2026) -->
+<!-- ============================================================= -->
+<div class="whats-new">
+  <div class="whats-new-header">
+    <h3>What's New — 2026年4月以降の主要アップデート</h3>
+    <span class="whats-new-period">APR – JUN 2026 · 15 KEY UPDATES</span>
+  </div>
+  <div class="whats-new-body">
+    <p class="whats-new-intro">前回（2026年4月版）以降の約2ヶ月間で、Google Workspace の Gemini 機能は大きく進化しました。Google Cloud Next 2026・Google I/O 2026 での大型発表を含む主要15件を時系列で整理します。各項目は本資料の該当ツールセクションで詳細を解説しています。</p>
+
+    <div class="updates-grid">
+
+      <div class="update-item">
+        <div class="update-date">2026/04/22 <span class="update-tool">全ツール</span></div>
+        <div class="update-title">Workspace Intelligence 発表</div>
+        <div class="update-desc">Google Cloud Next 2026 で発表。Gmail・Chat・Calendar・Drive・Docs・Sheets・Slides を横断する<strong>意味理解型 AI レイヤー</strong>。文脈情報を毎回指示せずとも Gemini が組織全体の情報を参照可能に。</div>
+      </div>
+
+      <div class="update-item">
+        <div class="update-date">2026/04/22 <span class="update-tool">Docs</span></div>
+        <div class="update-title">Help me create / Help me write の刷新</div>
+        <div class="update-desc">ボトムバーと拡張サイドパネルから呼び出せる新 UI。Drive・Gmail・Chat・Web を横断したコンテキストで初稿を生成。提案編集は承認するまで本人のみに表示。</div>
+      </div>
+
+      <div class="update-item">
+        <div class="update-date">2026/04/01 <span class="update-tool">Forms</span></div>
+        <div class="update-title">Help me create が日本語含む28言語に対応</div>
+        <div class="update-desc">フォーム作成サポートの対応言語が一気に拡大。アラビア語・中国語・ヘブライ語・ヒンディー語・ベトナム語など21言語が追加され、ほぼすべての主要ビジネス言語をカバー。</div>
+      </div>
+
+      <div class="update-item">
+        <div class="update-date">2026/05/04 <span class="update-tool">Docs</span></div>
+        <div class="update-title">Gemini in Docs の Custom Instructions</div>
+        <div class="update-desc">サイドパネルで指示を保存しておくと、その後の全プロンプトに一括適用される。文体・トーン・引用ルール等を組織標準として固定可能に。</div>
+      </div>
+
+      <div class="update-item">
+        <div class="update-date">2026/05/15 <span class="update-tool">NotebookLM</span></div>
+        <div class="update-title">Workspace Studio に Ask NotebookLM ステップ追加</div>
+        <div class="update-desc">自社ノートブックを<strong>AI ナレッジソース</strong>として定期実行ワークフローに組み込み可能に。ノート内容に基づくグラウンディング応答を、定期実行ワークフローに統合できる。</div>
+      </div>
+
+      <div class="update-item">
+        <div class="update-date">2026/05/15 <span class="update-tool">Chat</span></div>
+        <div class="update-title">Refine with Gemini in Chat が日本語対応</div>
+        <div class="update-desc">Google Chat メッセージのリライト機能が、英語以外に仏・独・伊・<strong>日</strong>・韓・ポルトガル・西の7言語に拡大。送信前のトーン調整が日本語で利用可能に。</div>
+      </div>
+
+      <div class="update-item">
+        <div class="update-date">2026/05/19 <span class="update-tool">Gemini</span></div>
+        <div class="update-title">Gemini 3.5 Flash 発表（I/O 2026）</div>
+        <div class="update-desc">Google I/O 2026 で発表された最新軽量モデル。フロンティア知能と実行能力を両立。<strong>2026年6月9日以降、Gemini Enterprise アプリでデフォルト有効</strong>となり無効化不可。</div>
+      </div>
+
+      <div class="update-item">
+        <div class="update-date">2026/05/19 <span class="update-tool">Gemini</span></div>
+        <div class="update-title">Gemini Spark 発表（業務エージェント）</div>
+        <div class="update-desc">24時間バックグラウンドで動くパーソナル AI エージェント。Gmail・Docs と統合し、定期タスク・複数ステップ業務を実行。<strong>送信・購入・予定追加には明示承認が必要</strong>。Workspace ビジネス顧客向けプレビューが順次開始予定。</div>
+      </div>
+
+      <div class="update-item">
+        <div class="update-date">2026/05/19 <span class="update-tool">全ツール</span></div>
+        <div class="update-title">Google Pics 発表（画像生成・編集）</div>
+        <div class="update-desc">Drive・Docs・Slides に統合される新画像 AI ツール。<strong>個別オブジェクトの移動・サイズ変更・テキスト変換</strong>が可能で、グローバル広告のローカライズ等に利用可能。<strong>2026年夏にビジネス顧客向けプレビュー開始</strong>。</div>
+      </div>
+
+      <div class="update-item">
+        <div class="update-date">2026/05/26 <span class="update-tool">NotebookLM</span></div>
+        <div class="update-title">Google Drive 同期機能</div>
+        <div class="update-desc">Drive 上の Docs・Sheets・Slides をソースに追加した場合、<strong>元ファイルの変更が NotebookLM に常時反映</strong>。手動再アップロード不要に。アクセス権が剥奪された場合はソースもロックされる。</div>
+      </div>
+
+      <div class="update-item">
+        <div class="update-date">2026/05/25 <span class="update-tool">Meet</span></div>
+        <div class="update-title">Ask Gemini in Meet の UI 改善</div>
+        <div class="update-desc">プロンプト入力ボックスが画面右上から<strong>左下に常時表示</strong>に変更され、視認性と発見性が大幅向上。会議の途中参加者向け要約や決定事項抽出の利用が容易に。最大60日かけて段階展開。</div>
+      </div>
+
+      <div class="update-item">
+        <div class="update-date">2026/05/29 <span class="update-tool">Sheets</span></div>
+        <div class="update-title">Connected Sheets で異常検知機能</div>
+        <div class="update-desc">BigQuery と接続した時系列データに対し、<strong>SQL 知識不要で外れ値とトレンドを識別</strong>。手動モデルトレーニング無しで業績データの異常スパイクを発見可能に。</div>
+      </div>
+
+      <div class="update-item">
+        <div class="update-date">2026/05/29 <span class="update-tool">全ツール</span></div>
+        <div class="update-title">アプリアイコンの一斉刷新</div>
+        <div class="update-desc">Gmail・Calendar・Chat・Meet・Drive・Docs・Slides・Sheets・Vids・Keep・Forms・Voice・Sites・Tasks のアイコンが新グラデーションデザインに統一。数週間かけて順次反映。</div>
+      </div>
+
+      <div class="update-item">
+        <div class="update-date">2026/06/03 <span class="update-tool">Drive</span></div>
+        <div class="update-title">Gmail ソースが Ask Gemini in Drive で正式提供</div>
+        <div class="update-desc">Drive 内の没入型 Gemini ワークスペースで、<strong>Gmail を情報源として参照可能</strong>に。ドライブの資料とメールスレッドを横断した分析・要約が可能。</div>
+      </div>
+
+      <div class="update-item">
+        <div class="update-date">2026/06/09 <span class="update-tool">Gemini</span></div>
+        <div class="update-title">Gemini 3.5 Flash がデフォルト有効化</div>
+        <div class="update-desc">Gemini Enterprise アプリで <strong>Gemini 3.5 Flash の機能管理トグルが廃止</strong>。全ユーザーで標準有効となり、無効化はできない。Global・US・EU マルチリージョンに適用。</div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================= -->
+<!-- TOOLS QUICK NAV -->
+<!-- ============================================================= -->
+<section id="overview" style="margin-top: 64px;">
+  <div class="section-head">
+    <div class="section-num">00</div>
+    <span class="section-tag">AT A GLANCE</span>
+  </div>
+  <h2>本資料で取り扱う7つのツール</h2>
+  <p class="lede">Google Workspace の各アプリには、それぞれ固有の Gemini 機能が搭載されています。まずは全体像を俯瞰してから、個別の詳細にお進みください。</p>
+
+  <div class="tools-overview">
+    <a href="#s1" class="tool-chip">
+      <div class="tc-num">01</div>
+      <div class="tc-name">ドキュメント</div>
+      <div class="tc-sub">Docs</div>
+    </a>
+    <a href="#s2" class="tool-chip">
+      <div class="tc-num">02</div>
+      <div class="tc-name">スプレッドシート</div>
+      <div class="tc-sub">Sheets</div>
+    </a>
+    <a href="#s3" class="tool-chip">
+      <div class="tc-num">03</div>
+      <div class="tc-name">スライド</div>
+      <div class="tc-sub">Slides</div>
+    </a>
+    <a href="#s4" class="tool-chip">
+      <div class="tc-num">04</div>
+      <div class="tc-name">Gmail</div>
+      <div class="tc-sub">Gmail</div>
+    </a>
+    <a href="#s5" class="tool-chip">
+      <div class="tc-num">05</div>
+      <div class="tc-name">NotebookLM</div>
+      <div class="tc-sub">Research AI</div>
+    </a>
+    <a href="#s6" class="tool-chip">
+      <div class="tc-num">06</div>
+      <div class="tc-name">Meet</div>
+      <div class="tc-sub">Meetings</div>
+    </a>
+    <a href="#s7" class="tool-chip">
+      <div class="tc-num">07</div>
+      <div class="tc-name">Forms</div>
+      <div class="tc-sub">Surveys</div>
+    </a>
+  </div>
+</section>
+
+<!-- ============================================================= -->
+<!-- COMMON CONDITIONS -->
+<!-- ============================================================= -->
+<div class="common-box">
+  <div class="common-label">COMMON CONDITIONS — 全ツール共通</div>
+  <div class="common-title">全ツールに共通する前提条件</div>
+  <p class="common-desc">個別のツール解説に入る前に、Google Workspace の Gemini 機能すべてに適用される共通ルールを押さえておきましょう。データ保護・権限管理・高度機能の利用条件など、顧客への説明で必ず聞かれる重要事項をまとめています。</p>
+
+  <div class="common-grid">
+    <div class="common-item">
+      <div class="common-item-head">データ保護の保証</div>
+      <p>Google Workspace には <strong>CDPA 契約</strong>（顧客データ処理契約 — 入力データを AI 学習に使わないことを法的に保証する契約）が標準適用されます。入力プロンプトや生成結果は AI モデルの学習に使われません。</p>
+    </div>
+    <div class="common-item">
+      <div class="common-item-head">アクセス権限の尊重</div>
+      <p>Gemini が参照するのは、ログインユーザーが<strong>本来閲覧権限を持つファイルのみ</strong>。閲覧権のないドキュメントの中身が回答に含まれることはありません。組織内のアクセス制御がそのまま機能します。</p>
+    </div>
+    <div class="common-item">
+      <div class="common-item-head">高度な画像・動画生成の扱い</div>
+      <p><strong>2026年3月1日</strong>より、高品質画像（Nano Banana Pro）や動画生成（Veo 3.1）などの高度機能を使うには、別途 <strong>AI Expanded Access</strong> / <strong>AI Ultra Access</strong> アドオン<span class="inline-note">追加ライセンス</span>が必要です。</p>
+    </div>
+    <div class="common-item">
+      <div class="common-item-head">言語対応の段階的展開</div>
+      <p>新機能の多くは<strong>英語で先行提供</strong>され、その後日本語対応する傾向があります。最新機能が英語のみの場合は、Google アカウントの言語設定を一時的に英語にする運用が現実的です。</p>
+    </div>
+    <div class="common-item">
+      <div class="common-item-head">準拠セキュリティ基準</div>
+      <p><strong>ISO 42001</strong>（AI マネジメントシステムの国際規格）に準拠。米国の医療情報保護法である <strong>HIPAA</strong> のコンプライアンス要件にも対応しており、高いセキュリティ水準で運用されています。</p>
+    </div>
+    <div class="common-item">
+      <div class="common-item-head">管理者制御の仕組み</div>
+      <p>管理コンソールから<strong>組織全体・組織部門（OU）・グループ単位</strong>で Gemini の利用を制御可能。DLP<span class="inline-note">データ漏洩防止</span>・IRM<span class="inline-note">情報権利管理</span>・CSE<span class="inline-note">クライアントサイド暗号化</span>の各機能で、機密データへのアクセスを制限できます。</p>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================= -->
+<!-- TOC -->
+<!-- ============================================================= -->
+<div class="toc">
+  <div class="toc-subtitle">— TABLE OF CONTENTS —</div>
+  <div class="toc-title">目次</div>
+  <div class="toc-list">
+    <div class="toc-item"><span class="toc-num">01</span><a href="#s1">Google ドキュメント</a><span class="toc-tag">Docs</span></div>
+    <div class="toc-item"><span class="toc-num">02</span><a href="#s2">Google スプレッドシート</a><span class="toc-tag">Sheets</span></div>
+    <div class="toc-item"><span class="toc-num">03</span><a href="#s3">Google スライド</a><span class="toc-tag">Slides</span></div>
+    <div class="toc-item"><span class="toc-num">04</span><a href="#s4">Gmail</a><span class="toc-tag">Mail</span></div>
+    <div class="toc-item"><span class="toc-num">05</span><a href="#s5">NotebookLM</a><span class="toc-tag">Research</span></div>
+    <div class="toc-item"><span class="toc-num">06</span><a href="#s6">Google Meet</a><span class="toc-tag">Meetings</span></div>
+    <div class="toc-item"><span class="toc-num">07</span><a href="#s7">Google Forms</a><span class="toc-tag">Surveys</span></div>
+  </div>
+</div>
+
+<!-- ============================================================= -->
+<!-- 01 DOCS -->
+<!-- ============================================================= -->
+<section id="s1">
+  <div class="section-head">
+    <div class="section-num">01</div>
+    <span class="section-tag">GOOGLE DOCS</span>
+  </div>
+  <h2>Google ドキュメント <span class="updated-marker">UPDATED · JUN 2026</span></h2>
+  <p class="lede">文書作成の下書き生成・校正・要約・画像生成までを一気通貫で担うライティングパートナー。<strong>2026年3月</strong>に Match writing style / Match doc format が追加され、<strong>2026年4月22日</strong>には Help me create / Help me write が刷新（ボトムバー + 拡張サイドパネル）。さらに<strong>2026年5月4日</strong>には組織標準のトーン・引用ルールを保存できる Custom Instructions も追加されました。</p>
+
+  <div class="glossary">
+    <strong>サイドパネル</strong>
+    <div class="def">画面右上の「Gemini に相談」アイコンをクリックすると、画面右側に表示される Gemini の対話専用パネル。アプリを切り替えずに AI と会話できます。</div>
+    <div class="ex">例：ドキュメントを開いたまま「この文書を要約して」「次の章の下書きを作って」と指示できる</div>
+  </div>
+
+  <div class="tool-hero">
+    <div class="tool-hero-grid">
+      <div class="tool-hero-item">
+        <div class="th-label">主な利用シーン</div>
+        <div class="th-value">報告書・提案書・議事録・メルマガの<strong>下書き作成、校正、リライト</strong>、長文の要約</div>
+      </div>
+      <div class="tool-hero-item">
+        <div class="th-label">サイドパネル起動</div>
+        <div class="th-value">画面<strong>右上</strong>の「Gemini に相談」アイコン<span class="inline-note">星型マーク</span></div>
+      </div>
+      <div class="tool-hero-item">
+        <div class="th-label">対応言語</div>
+        <div class="th-value">日本語を含む主要言語に対応<span class="inline-note">最新機能は英語先行</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- UI STEPS -->
+  <div class="ui-steps">
+    <div class="ui-steps-header">UI 操作手順 — ブラウザ上でどこをクリックするか</div>
+    <div class="ui-steps-body">
+
+      <div class="ui-step-block">
+        <div class="ui-step-title">1. サイドパネルで Gemini と会話する</div>
+        <div class="ui-step-flow">
+          <span class="ui-path">docs.google.com でドキュメントを開く</span>
+          <span class="ui-arrow">▸</span>
+          <span class="ui-path">画面右上「Gemini に相談」アイコン</span>
+          <span class="ui-arrow">▸</span>
+          <span class="ui-path">右側サイドパネルにプロンプト入力</span>
+        </div>
+        <span class="ui-note">プロンプトの候補から選択するか、独自のプロンプトを入力して Enter キー。プロンプト入力欄下部のメニューから「ソースを追加」を選ぶと、特定ファイルに回答を絞り込めます。</span>
+      </div>
+
+      <div class="ui-step-block">
+        <div class="ui-step-title">2. 文書作成サポート（Help me write）を使う</div>
+        <div class="ui-step-flow">
+          <span class="ui-path">ドキュメント内のカーソル位置</span>
+          <span class="ui-arrow">▸</span>
+          <span class="ui-path">左側「文書作成サポート」アイコン または 画面下部のボトムバー</span>
+          <span class="ui-arrow">▸</span>
+          <span class="ui-path">プロンプト入力 → 候補を挿入</span>
+        </div>
+        <span class="ui-note"><strong>2026年4月22日に新ボトムバーが追加</strong>。質問形式より「〜の企画書を書いて」など指示形式のほうが精度が上がります。Gemini の提案編集は<strong>承認するまで本人のみに表示</strong>される設計。</span>
+      </div>
+
+      <div class="ui-step-block">
+        <div class="ui-step-title">3. Custom Instructions（指示の保存）を設定する 🆕</div>
+        <div class="ui-step-flow">
+          <span class="ui-path">サイドパネルを開く</span>
+          <span class="ui-arrow">▸</span>
+          <span class="ui-path">「次の指示を覚えて：◯◯」とプロンプト送信</span>
+          <span class="ui-arrow">▸</span>
+          <span class="ui-path">以降のプロンプトに一括適用</span>
+        </div>
+        <span class="ui-note"><strong>2026年5月4日から段階展開</strong>。「常にビジネス調で書いて」「APA 形式で引用して」など組織標準を一度保存すれば、その後の全プロンプトで適用されます。</span>
+      </div>
+
+      <div class="ui-step-block">
+        <div class="ui-step-title">4. 複数タブを横断した要約を作成する</div>
+        <div class="ui-step-flow">
+          <span class="ui-path">ドキュメント内に「@」を入力</span>
+          <span class="ui-arrow">▸</span>
+          <span class="ui-path">メニューから「Gemini summary」を選択</span>
+          <span class="ui-arrow">▸</span>
+          <span class="ui-path">要約が挿入される</span>
+        </div>
+        <span class="ui-note">ドキュメント内の全タブのテキストを横断して要約します。長文レポートや複数セクション構成の文書に特に有効。</span>
+      </div>
+
+      <div class="ui-step-block">
+        <div class="ui-step-title">5. インライン画像・カバー画像を生成する</div>
+        <div class="ui-step-flow">
+          <span class="ui-path">サイドパネル</span>
+          <span class="ui-arrow">▸</span>
+          <span class="ui-path">「〜の画像を生成して」とプロンプト入力</span>
+          <span class="ui-arrow">▸</span>
+          <span class="ui-path">プレビュー確認 → 「挿入」クリック</span>
+        </div>
+        <span class="ui-note">生成画像の比率・スタイルを選択可能。画像はドキュメント内で使う用途に限定されます（外部ファイルとしての単独ダウンロードは不可）。</span>
+      </div>
+
+      <div class="ui-step-block">
+        <div class="ui-step-title">6. ウェブ上の情報を取得したい場合</div>
+        <div class="ui-step-flow">
+          <span class="ui-path">プロンプトに「Google 検索を使用して」を明示</span>
+          <span class="ui-arrow">▸</span>
+          <span class="ui-path">実行</span>
+        </div>
+        <span class="ui-note">例：「Google 検索を使用して、沖縄の今日の天気を説明する文章を作成して」。このフレーズなしではウェブ情報を取得しません。</span>
+      </div>
+
+    </div>
+  </div>
+
+  <h3>Gemini でできること</h3>
+  <div class="capability">
+    <div class="cap-card can">
+      <div class="cap-header">
+        <div class="cap-icon can">＋</div>
+        <div class="cap-title can">できること</div>
+      </div>
+      <ul class="cap-list can">
+        <li><strong>文書作成サポート</strong>：指示を出すだけで新しい文章を生成（Help me write）</li>
+        <li><strong>ドキュメントを一から生成</strong>：プロンプト<span class="inline-note">AIへの指示文</span>や既存ファイル（<code>@filename</code>）を元に、書式付きドキュメントを丸ごと作成</li>
+        <li>長文の<strong>要約・リライト</strong>（「よりフォーマルに」「簡潔に」など指定可）</li>
+        <li>トーン調整（プロフェッショナル／フレンドリー／説得力あり等）</li>
+        <li>Google ドライブ・Gmail・<strong>Chat</strong>・ウェブからデータや引用を本文に取り込む<span class="inline-note">Workspace Intelligence 統合</span></li>
+        <li>インライン画像・カバー画像の生成</li>
+        <li>特定ファイルを<strong>ソース</strong>として指定し、そのファイル内容だけに絞った回答を取得</li>
+        <li>「@Gemini summary」で<strong>複数タブを横断した要約</strong>を作成</li>
+        <li>Match writing style / Match doc format で<strong>既存文書のスタイルを踏襲</strong><span class="inline-note">2026年3月追加、英語先行</span></li>
+        <li><strong>Custom Instructions（指示の保存）</strong>で組織標準のトーン・引用ルールを永続適用<span class="inline-note">2026年5月4日追加</span></li>
+      </ul>
+    </div>
+    <div class="cap-card cannot">
+      <div class="cap-header">
+        <div class="cap-icon cannot">－</div>
+        <div class="cap-title cannot">できないこと・制約</div>
+      </div>
+      <ul class="cap-list cannot">
+        <li>生成された画像は<strong>ドキュメント内でのみ使える</strong>（外部への画像ダウンロードは不可）</li>
+        <li>Match writing style / Match doc format は<strong>英語で先行提供中</strong>、日本語は順次</li>
+        <li>ウェブ検索結果を反映させるには、プロンプトに<strong>「Google 検索を使用して」</strong>と明示する必要がある</li>
+        <li>生成結果は法律・医療・金融などの<strong>専門的助言には使用不可</strong>（Google の公式見解ではない）</li>
+        <li>機密情報を含むフィードバック送信は禁止</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="chat-box">
+    <div class="chat-header">
+      <span class="chat-badge">Gemini Chat</span>
+      <div class="chat-title">サイドパネルのチャットでできること</div>
+    </div>
+    <p style="font-size: 13.5px; color: var(--ink-sub); margin-bottom: 14px;">サイドパネルは、<strong>ドキュメントの文脈を理解した対話型 AI</strong>として機能します。開いている文書を丸ごと把握したうえで会話できるのが最大の強み。</p>
+    <div class="chat-ex"><strong>要約：</strong>「このドキュメントを3つの重要ポイントに絞ってまとめて」</div>
+    <div class="chat-ex"><strong>質問応答：</strong>「この文書で言及されている決定事項は何ですか？」</div>
+    <div class="chat-ex"><strong>関連コンテンツ生成：</strong>「この提案書に合わせた社内向け告知メールの下書きを作って」</div>
+    <div class="chat-ex"><strong>Gem の呼び出し：</strong>事前に作成した自分専用の Gemini アシスタント（Gem）をこの場で使える</div>
+  </div>
+
+  <h3>制約・注意事項</h3>
+  <div class="constraint-list">
+    <div class="constraint-row">
+      <div class="cr-label">対応言語</div>
+      <div class="cr-value">日本語を含む主要言語に対応。ただし <strong>Match writing style 等の最新機能は英語先行</strong>で、日本語対応は順次拡大中。</div>
+    </div>
+    <div class="constraint-row">
+      <div class="cr-label">画像生成の用途</div>
+      <div class="cr-value">生成画像は<strong>そのドキュメント内でのみ使える</strong>仕様。他のファイルへの転用や外部ダウンロードは不可。</div>
+    </div>
+    <div class="constraint-row">
+      <div class="cr-label">ウェブ参照の明示指示</div>
+      <div class="cr-value">標準ではドライブ・Gmail のみを参照。ウェブ情報を取得するには、<strong>プロンプトに「Google 検索を使用して」と明示</strong>する必要があります。</div>
+    </div>
+    <div class="constraint-row">
+      <div class="cr-label">回答精度の保証</div>
+      <div class="cr-value">AI の回答は Google の公式見解ではなく、ハルシネーション<span class="inline-note">AIが事実と異なる情報を生成する現象</span>の可能性あり。最終出力は<strong>必ず人間によるレビューが必要</strong>。</div>
+    </div>
+  </div>
+
+  <div class="summary-box">
+    <p>ドキュメントの Gemini は<strong>「書き始め」と「仕上げ」の両方を強力に支援</strong>するライティングパートナー。ドライブや Gmail の資産を引き込んで文書化できる点が、競合ツールとの最大の差別化ポイントです。</p>
+  </div>
+</section>
+
+<!-- ============================================================= -->
+<!-- 02 SHEETS -->
+<!-- ============================================================= -->
+<section id="s2">
+  <div class="section-head">
+    <div class="section-num">02</div>
+    <span class="section-tag">GOOGLE SHEETS</span>
+  </div>
+  <h2>Google スプレッドシート <span class="updated-marker">UPDATED · JUN 2026</span></h2>
+  <p class="lede">関数作成・データ分析・グラフ生成・ピボットテーブルなど、表計算の高度なタスクを自然言語で指示できる AI データアシスタント。関数の知識がなくても実用的な分析が可能。<strong>2026年4月22日</strong>には自然言語での「シート丸ごと構築」と <strong>Fill with Gemini</strong>（手動入力比9倍高速）が発表。<strong>2026年5月29日</strong>には Connected Sheets での異常検知も追加されました。</p>
+
+  <div class="glossary">
+    <strong>拡張版スマートフィル</strong>
+    <div class="def">既に入力されたデータのパターンを Gemini が認識し、残りのセルを推測して提案する機能。従来のスマートフィルより高精度で、文脈を踏まえた補完が可能です。</div>
+    <div class="ex">例：氏名の一覧から姓だけを別セルに抽出する、メールアドレスからドメイン部分だけを取り出す</div>
+  </div>
+
+  <div class="tool-hero">
+    <div class="tool-hero-grid">
+      <div class="tool-hero-item">
+        <div class="th-label">主な利用シーン</div>
+        <div class="th-value">売上データの分析、関数生成、グラフ作成、<strong>アンケート自由記述の分類・要約</strong></div>
+      </div>
+      <div class="tool-hero-item">
+        <div class="th-label">サイドパネル起動</div>
+        <div class="th-value">画面<strong>右上</strong>の「Gemini に相談」アイコン<span class="inline-note">星型マーク</span></div>
+      </div>
+      <div class="tool-hero-item">
+        <div class="th-label">対応言語</div>
+        <div class="th-value">日本語対応済み<span class="inline-note">新機能は英語先行傾向</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- UI STEPS -->
+  <div class="ui-steps">
+    <div class="ui-steps-header">UI 操作手順 — ブラウザ上でどこをクリックするか</div>
+    <div class="ui-steps-body">
+
+      <div class="ui-step-block">
+        <div class="ui-step-title">1. 空白シートで Help me organize から雛形作成 🆕</div>
+        <div class="ui-step-flow">
+          <span class="ui-path">新規シートまたは空白タブを開く</span>
+          <span class="ui-arrow">▸</span>
+          <span class="ui-path">画面<strong>左上</strong>の「Help me organize（整理サポート）」アイコン</span>
+          <span class="ui-arrow">▸</span>
+          <span class="ui-path">「経費トラッカー：日付・カテゴリ・金額・累計」等を入力</span>
+          <span class="ui-arrow">▸</span>
+          <span class="ui-path">「作成」クリック</span>
+        </div>
+        <span class="ui-note">空のシート専用の機能。<strong>テンプレ・データ検証・サンプル行付きの完成テーブル</strong>が生成されます。プロジェクトトラッカー、コンテンツカレンダー、在庫管理などに有効。</span>
+      </div>
+
+      <div class="ui-step-block">
+        <div class="ui-step-title">2. サイドパネルを開いて分析・質問する</div>
+        <div class="ui-step-flow">
+          <span class="ui-path">sheets.google.com でシートを開く</span>
+          <span class="ui-arrow">▸</span>
+          <span class="ui-path">画面右上「Gemini に相談」アイコン</span>
+          <span class="ui-arrow">▸</span>
+          <span class="ui-path">サイドパネル上部にシートの概要が表示</span>
+          <span class="ui-arrow">▸</span>
+          <span class="ui-path">下部プロンプト欄に質問を入力</span>
+        </div>
+        <span class="ui-note">シートを開いた瞬間、サイドパネル上部には「概要」が即座に表示されます。「この表を要約」ボタンでワンクリック要約も可能。</span>
+      </div>
+
+      <div class="ui-step-block">
+        <div class="ui-step-title">3. Fill with Gemini でデータ補完（手動比9倍高速） 🆕</div>
+        <div class="ui-step-flow">
+          <span class="ui-path">補完したい空セル範囲を選択</span>
+          <span class="ui-arrow">▸</span>
+          <span class="ui-path">右クリックメニュー「Fill with Gemini」</span>
+          <span class="ui-arrow">▸</span>
+          <span class="ui-path">プロンプトを入力 → 一括補完</span>
+        </div>
+        <span class="ui-note">Google 公式調査（95人参加、100セル課題）で<strong>手動入力比 9 倍高速</strong>と報告。カテゴリ分類・要約・テキスト変換などに有効。<strong>2026年6月時点では英語先行で提供、AI Pro / Ultra 加入者が対象</strong>。</span>
+      </div>
+
+      <div class="ui-step-block">
+        <div class="ui-step-title">4. 特定タブだけに絞って分析する</div>
+        <div class="ui-step-flow">
+          <span class="ui-path">サイドパネル下部</span>
+          <span class="ui-arrow">▸</span>
+          <span class="ui-path">プロンプト入力欄のプルダウンメニュー</span>
+          <span class="ui-arrow">▸</span>
+          <span class="ui-path">使用するタブのみを選択</span>
+        </div>
+        <span class="ui-note">複数タブから特定タブのみに回答範囲を絞り込めます。全タブに戻すには「すべてのソースにリセット」アイコンをクリック。</span>
+      </div>
+
+      <div class="ui-step-block">
+        <div class="ui-step-title">5. セル範囲を指定して関数生成を依頼する</div>
+        <div class="ui-step-flow">
+          <span class="ui-path">シート上でセル範囲を選択</span>
+          <span class="ui-arrow">▸</span>
+          <span class="ui-path">サイドパネルにプロンプト入力</span>
+          <span class="ui-arrow">▸</span>
+          <span class="ui-path">生成された関数をコピーしてセルに貼り付け</span>
+        </div>
+        <span class="ui-note">列指定は「A列」「12行目」などシート上の実際の行列名で記述すると精度が向上します。「商品CD列」のような独自名は解釈されにくい傾向。</span>
+      </div>
+
+      <div class="ui-step-block">
+        <div class="ui-step-title">6. Connected Sheets で異常検知を実行する 🆕</div>
+        <div class="ui-step-flow">
+          <span class="ui-path">BigQuery 接続済みのデータシート</span>
+          <span class="ui-arrow">▸</span>
+          <span class="ui-path">時系列列を選択</span>
+          <span class="ui-arrow">▸</span>
+          <span class="ui-path">「異常検知」オプション</span>
+        </div>
+        <span class="ui-note"><strong>2026年5月29日に追加</strong>。SQL 知識不要で、想定トレンドと真の外れ値を識別できます。手動でのモデル訓練が不要で、業績データの異常スパイク発見に有効。</span>
+      </div>
+
+      <div class="ui-step-block">
+        <div class="ui-step-title">7. 会話履歴を保存する（重要）</div>
+        <div class="ui-step-flow">
+          <span class="ui-path">サイドパネルの出力</span>
+          <span class="ui-arrow">▸</span>
+          <span class="ui-path">「挿入」ボタンでシートに書き出し</span>
+        </div>
+        <span class="ui-note"><strong>タブを閉じる・ブラウザ更新・Gemini を閉じると会話履歴は消失</strong>します。重要な出力は必ずシートに挿入して保存してください。</span>
+      </div>
+
+    </div>
+  </div>
+
+  <h3>Gemini でできること</h3>
+  <div class="capability">
+    <div class="cap-card can">
+      <div class="cap-header">
+        <div class="cap-icon can">＋</div>
+        <div class="cap-title can">できること</div>
+      </div>
+      <ul class="cap-list can">
+        <li><strong>関数の生成・修復</strong>：SUM、VLOOKUP、IF など複雑な関数も自然言語で依頼可能</li>
+        <li><strong>グラフの提案・作成</strong>：2軸の複合グラフなど複雑な可視化も指示可能</li>
+        <li><strong>Help me organize</strong>：空白シートから完成テーブル雛形を即生成<span class="inline-note">プロジェクトトラッカー・経費・在庫管理など</span></li>
+        <li><strong>Fill with Gemini</strong>：自然言語プロンプトでセル一括補完<span class="inline-note">手動入力比 9 倍高速・英語先行</span></li>
+        <li>ピボットテーブル<span class="inline-note">データを縦横に集計する分析表</span>の作成指示</li>
+        <li>テキストの<strong>検索・置換</strong>、条件付き書式の適用指示</li>
+        <li>データの<strong>要約・傾向分析</strong>（外れ値や重要な発見の特定）</li>
+        <li>拡張版スマートフィルによる<strong>パターン補完</strong></li>
+        <li><strong>Connected Sheets での異常検知</strong>：BigQuery 時系列データからスパイク・外れ値を検出<span class="inline-note">2026年5月29日追加</span></li>
+        <li>複数タブから<strong>特定タブに絞って</strong>分析を実行</li>
+        <li>アンケート自由記述の<strong>分類・感情分析</strong></li>
+        <li>スプレッドシート内での画像生成<span class="inline-note">シート内のみ使用可</span></li>
+        <li><strong>シート全体の自然言語構築</strong>：「P&Lダッシュボードを作って」等の指示で複数ステップ実行<span class="inline-note">Cloud Next 2026 発表、順次展開中</span></li>
+      </ul>
+    </div>
+    <div class="cap-card cannot">
+      <div class="cap-header">
+        <div class="cap-icon cannot">－</div>
+        <div class="cap-title cannot">できないこと・制約</div>
+      </div>
+      <ul class="cap-list cannot">
+        <li>サイドパネルから<strong>セルへの直接的な一括データ編集は限定的</strong>（出力をコピー挿入する運用が基本）</li>
+        <li><strong>会話履歴はタブ閉じる・更新で消える</strong>（残すには「挿入」で書き出す必要あり）</li>
+        <li>複雑な書式設定の細かいカスタマイズには不向き</li>
+        <li><strong>Fill with Gemini は英語先行</strong>、AI Pro / Ultra 加入者向け<span class="inline-note">プロモ期間は限定提供</span></li>
+        <li>Sheets Canvas<span class="inline-note">対話型ダッシュボード・ヒートマップ・カンバン表示</span>は順次展開中</li>
+        <li>日本語の長文指示は誤解釈されやすい<span class="inline-note">「やってほしいこと」と「条件」を分けて書くと精度UP</span></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="chat-box">
+    <div class="chat-header">
+      <span class="chat-badge">Gemini Chat</span>
+      <div class="chat-title">サイドパネルのチャットでできること</div>
+    </div>
+    <p style="font-size: 13.5px; color: var(--ink-sub); margin-bottom: 14px;">スプレッドシートを開くだけで、サイドパネルには<strong>シート全体の要約</strong>が表示されます。「この表について質問する」という体験が自然にできる設計。</p>
+    <div class="chat-ex"><strong>概要把握：</strong>「このスプレッドシートを3行で要約して」「5歳児でもわかるように説明して」</div>
+    <div class="chat-ex"><strong>関数生成：</strong>「先月より売上が上がった店舗の数を知りたい。数式を教えて」</div>
+    <div class="chat-ex"><strong>グラフ提案：</strong>「売上と顧客数の推移を比較できる2軸グラフを提案して」</div>
+    <div class="chat-ex"><strong>タブ指定：</strong>プルダウンメニューで「Sheet2 のみ」「特定タブ群だけ」と対象を絞り込める</div>
+    <div class="chat-ex"><strong>分析相談：</strong>「このデータからどんな分析ができる？」と戦略段階から相談可能</div>
+  </div>
+
+  <h3>制約・注意事項</h3>
+  <div class="constraint-list">
+    <div class="constraint-row">
+      <div class="cr-label">会話履歴の消失</div>
+      <div class="cr-value">タブを閉じる・ブラウザを更新・Gemini を閉じると<strong>会話履歴はすべて失われます</strong>。重要な出力は必ずシートに挿入して保存。</div>
+    </div>
+    <div class="constraint-row">
+      <div class="cr-label">プロンプト精度のコツ</div>
+      <div class="cr-value">列の指定は<strong>「A列」「12行目」などシート上の実際の行列名</strong>で行うと精度向上。独自名だと解釈されないことがあります。</div>
+    </div>
+    <div class="constraint-row">
+      <div class="cr-label">長文指示の扱い</div>
+      <div class="cr-value">日本語の長文は誤解釈されやすいため、<strong>「やってほしいこと」と「条件」を分けて</strong>2〜3文で記述するのが推奨。</div>
+    </div>
+    <div class="constraint-row">
+      <div class="cr-label">アクティビティ保存</div>
+      <div class="cr-value">Gemini アプリのアクティビティには保存されません。会話履歴を一括確認する手段はなく、セッションごとに独立しています。</div>
+    </div>
+  </div>
+
+  <div class="summary-box">
+    <p>スプレッドシートの Gemini は<strong>「関数を知らなくても高度な分析ができる」</strong>ことが最大の価値。営業部門・マーケ部門など、Excel / Sheets を表計算ツールとして深く使いこなせなかった層に特に有効です。</p>
+  </div>
+</section>
+
+<!-- ============================================================= -->
+<!-- 03 SLIDES -->
+<!-- ============================================================= -->
+<section id="s3">
+  <div class="section-head">
+    <div class="section-num">03</div>
+    <span class="section-tag">GOOGLE SLIDES</span>
+  </div>
+  <h2>Google スライド <span class="updated-marker">UPDATED · JUN 2026</span></h2>
+  <p class="lede">プレゼン資料のアウトライン作成から画像生成、新スライド追加まで対応する AI 資料作成アシスタント。<strong>2026年3月31日</strong>に「編集可能なスライド生成」機能がロールアウト開始（1スライドずつ）。Cloud Next 2026 では<strong>1プロンプトで複数スライドを一括生成</strong>する新方式も発表され、順次展開中です。画像生成は <strong>Nano Banana 2</strong> モデルが標準搭載。</p>
+
+  <div class="tool-hero">
+    <div class="tool-hero-grid">
+      <div class="tool-hero-item">
+        <div class="th-label">主な利用シーン</div>
+        <div class="th-value">提案資料の<strong>たたき台作成</strong>、既存スライドへの画像追加、新スライドの追加生成</div>
+      </div>
+      <div class="tool-hero-item">
+        <div class="th-label">サイドパネル起動</div>
+        <div class="th-value">画面<strong>右上</strong>の「Gemini に相談」アイコン<span class="inline-note">星型マーク</span></div>
+      </div>
+      <div class="tool-hero-item">
+        <div class="th-label">対応言語</div>
+        <div class="th-value">日本語対応済み</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- UI STEPS -->
+  <div class="ui-steps">
+    <div class="ui-steps-header">UI 操作手順 — ブラウザ上でどこをクリックするか</div>
+    <div class="ui-steps-body">
+
+      <div class="ui-step-block">
+        <div class="ui-step-title">1. サイドパネルでスライドを要約・質問する</div>
+        <div class="ui-step-flow">
+          <span class="ui-path">slides.google.com でプレゼンを開く</span>
+          <span class="ui-arrow">▸</span>
+          <span class="ui-path">画面右上「Gemini に相談」アイコン</span>
+          <span class="ui-arrow">▸</span>
+          <span class="ui-path">プロンプト入力</span>
+        </div>
+        <span class="ui-note">「このプレゼンテーションを要約」「この資料の目的を明確にして」など、全体に対する質問が可能。</span>
+      </div>
+
+      <div class="ui-step-block">
+        <div class="ui-step-title">2. 画像を生成してスライドに挿入する</div>
+        <div class="ui-step-flow">
+          <span class="ui-path">サイドパネル</span>
+          <span class="ui-arrow">▸</span>
+          <span class="ui-path">「画像を生成して」とプロンプト入力</span>
+          <span class="ui-arrow">▸</span>
+          <span class="ui-path">プレビュー確認</span>
+          <span class="ui-arrow">▸</span>
+          <span class="ui-path">「挿入」クリック</span>
+        </div>
+        <span class="ui-note">「このスライドに使う画像を提案して」も可能。選択中のスライドを Gemini が認識し、文脈に合った画像を提案します。</span>
+      </div>
+
+      <div class="ui-step-block">
+        <div class="ui-step-title">3. 新しいスライドを追加生成する</div>
+        <div class="ui-step-flow">
+          <span class="ui-path">ツールバー「スライド作成サポート」アイコン</span>
+          <span class="ui-arrow">▸</span>
+          <span class="ui-path">プロンプト入力</span>
+          <span class="ui-arrow">▸</span>
+          <span class="ui-path">生成されたスライドを確認 → 挿入</span>
+        </div>
+        <span class="ui-note">「挿入」メニューまたは「スライド」メニューからも同じ機能にアクセス可能。現在のテーマを踏襲したスライドが生成されます。</span>
+      </div>
+
+      <div class="ui-step-block">
+        <div class="ui-step-title">4. 空のテキストボックスに文章を生成させる</div>
+        <div class="ui-step-flow">
+          <span class="ui-path">空のテキストボックスを選択</span>
+          <span class="ui-arrow">▸</span>
+          <span class="ui-path">ボックス下の「タイトルを作成する」または「文書作成サポート」</span>
+          <span class="ui-arrow">▸</span>
+          <span class="ui-path">プロンプト入力</span>
+        </div>
+        <span class="ui-note">この候補表示には<strong>スライドに既存コンテンツが存在する必要</strong>があります。完全な白紙スライドでは表示されません。</span>
+      </div>
+
+    </div>
+  </div>
+
+  <h3>Gemini でできること</h3>
+  <div class="capability">
+    <div class="cap-card can">
+      <div class="cap-header">
+        <div class="cap-icon can">＋</div>
+        <div class="cap-title can">できること</div>
+      </div>
+      <ul class="cap-list can">
+        <li><strong>新しいスライドの追加生成</strong>（現在のテーマを踏襲）</li>
+        <li>テキストボックスの<strong>タイトル・本文生成サポート</strong></li>
+        <li><strong>画像生成</strong>（Nano Banana 2 — Gemini 3.1 flash image モデル搭載）</li>
+        <li>生成画像の<strong>背景削除</strong></li>
+        <li>スライドの<strong>要約</strong>・質問応答</li>
+        <li>Google ドライブ・Gmail を参照して<strong>関連情報を引用したスライド</strong>を作成</li>
+        <li>2026年3月31日から<strong>「編集可能なスライド」の生成</strong>がロールアウト<span class="inline-note">従来は画像ベースで編集困難だった</span></li>
+        <li><strong>ブランド適合スライド生成</strong>：既存デッキを Gemini が解析し、デザイン言語に沿った新スライドを作成</li>
+        <li><strong>ラフスケッチを編集可能な図表に変換</strong>（Slides update 2026年3月）</li>
+        <li>Gemini アプリの Canvas 機能経由で<strong>プレゼン全体を一括生成</strong>可能</li>
+        <li><strong>1プロンプトで複数スライド一括生成</strong>：Cloud Next 2026 で発表、順次展開中</li>
+      </ul>
+    </div>
+    <div class="cap-card cannot">
+      <div class="cap-header">
+        <div class="cap-icon cannot">－</div>
+        <div class="cap-title cannot">できないこと・制約</div>
+      </div>
+      <ul class="cap-list cannot">
+        <li><strong>生成画像はスライド内でのみ使用可能</strong>（外部ファイルとして単独ダウンロードは不可）</li>
+        <li><strong>2026年6月時点では1スライドずつ生成が基本</strong>（複数スライド一括は順次展開中）</li>
+        <li>会話履歴は<strong>Gemini アプリアクティビティに保存されない</strong></li>
+        <li>Nano Banana Pro<span class="inline-note">高品質画像モデル</span>は<strong>2026年3月1日</strong>より AI Ultra Access アドオン対象</li>
+        <li>テキストボックスへの生成候補は、スライド内に<strong>既存コンテンツが必要</strong>（完全な白紙では表示されない）</li>
+        <li>音声ナレーション・動画エクスポートはスライド単体では非対応<span class="inline-note">Google Vids 連携で対応可</span></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="chat-box">
+    <div class="chat-header">
+      <span class="chat-badge">Gemini Chat</span>
+      <div class="chat-title">サイドパネルのチャットでできること</div>
+    </div>
+    <p style="font-size: 13.5px; color: var(--ink-sub); margin-bottom: 14px;">プレゼンテーションを開いた状態で、<strong>スライド全体の構成に対して会話</strong>できます。「このスライドに合う画像を提案して」といった文脈理解型の指示が可能。</p>
+    <div class="chat-ex"><strong>全体要約：</strong>「このプレゼンテーションを要約して」</div>
+    <div class="chat-ex"><strong>画像提案：</strong>「このスライドに合う画像を提案して」「眼鏡をかけた犬の画像を生成して」</div>
+    <div class="chat-ex"><strong>新スライド追加：</strong>「営業戦略をまとめたスライドを3枚追加して」</div>
+    <div class="chat-ex"><strong>リライト：</strong>「このタイトルをより訴求力のある表現に書き換えて」</div>
+  </div>
+
+  <h3>制約・注意事項</h3>
+  <div class="constraint-list">
+    <div class="constraint-row">
+      <div class="cr-label">画像生成の用途制限</div>
+      <div class="cr-value">Gemini が生成する画像は<strong>スライドを彩るためのイメージ画像</strong>であり、現実世界の状況を正確に描写するものではありません。写真素材としての使用は想定されていません。</div>
+    </div>
+    <div class="constraint-row">
+      <div class="cr-label">高品質画像生成の条件</div>
+      <div class="cr-value"><strong>2026年3月1日</strong>より、Nano Banana Pro による高品質画像生成は <strong>AI Ultra Access アドオン</strong>の追加購入が必要。Business Standard 単体では標準画質のみ利用可能。</div>
+    </div>
+    <div class="constraint-row">
+      <div class="cr-label">スライド生成の方式変化</div>
+      <div class="cr-value">従来は画像ベースで<strong>テキスト編集が難しい</strong>仕様でした。<strong>2026年3月31日</strong>からロールアウトされた新方式では、生成後のスライドもテキスト・図形を個別に編集可能になっています。</div>
+    </div>
+    <div class="constraint-row">
+      <div class="cr-label">著作権への注意</div>
+      <div class="cr-value">AI 生成物ゆえ、意図せず既存作品に類似するリスクあり。商用利用時は<strong>必ず人間による確認と類似画像検索</strong>を推奨。</div>
+    </div>
+  </div>
+
+  <div class="summary-box">
+    <p>スライドの Gemini は<strong>「プレゼンの下書きから画像生成まで一元化」</strong>できるのが強み。2026年3月末の編集可能スライド生成ロールアウトで、ようやく本格的な業務利用に耐える品質に達しました。</p>
+  </div>
+</section>
+
+<!-- ============================================================= -->
+<!-- 04 GMAIL -->
+<!-- ============================================================= -->
+<section id="s4">
+  <div class="section-head">
+    <div class="section-num">04</div>
+    <span class="section-tag">GMAIL</span>
+  </div>
+  <h2>Gmail <span class="updated-marker">UPDATED · JUN 2026</span></h2>
+  <p class="lede">メールの要約・返信下書き・過去メール検索・予定抽出までを担う、ビジネスメール業務の中核 AI。Google Workspace の中でも<strong>最も成熟度が高く、日常業務に直結する</strong>機能群が揃っています。<strong>2026年1月8日</strong>に「Gemini 時代の Gmail」が宣言され、<strong>AI Inbox</strong>（優先メール抽出）・<strong>AI Overviews</strong>（自然言語検索）・<strong>Proofread</strong>（校正）が大型追加されました。</p>
+
+  <div class="glossary">
+    <strong>コンテキストに応じたスマートリプライ</strong>
+    <div class="def">メール内容を Gemini が読み取り、文脈に沿った返信の下書きを複数候補で提示する機能。従来のスマートリプライ（短文提案）より長文・文脈対応で優れています。</div>
+    <div class="ex">例：打合せ日程の提案メールに対し、参加可否と代替日時を含む丁寧な返信を生成</div>
+  </div>
+
+  <div class="tool-hero">
+    <div class="tool-hero-grid">
+      <div class="tool-hero-item">
+        <div class="th-label">主な利用シーン</div>
+        <div class="th-value">長文スレッドの要約、<strong>返信メールの下書き作成</strong>、過去メールからの情報検索</div>
+      </div>
+      <div class="tool-hero-item">
+        <div class="th-label">サイドパネル起動</div>
+        <div class="th-value">画面<strong>右上</strong>の「Gemini に相談」アイコン<span class="inline-note">星型マーク</span></div>
+      </div>
+      <div class="tool-hero-item">
+        <div class="th-label">対応言語</div>
+        <div class="th-value">日本語対応済み<span class="inline-note">スレッド上部の要約プレビューは英語のみ</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- UI STEPS -->
+  <div class="ui-steps">
+    <div class="ui-steps-header">UI 操作手順 — ブラウザ上でどこをクリックするか</div>
+    <div class="ui-steps-body">
+
+      <div class="ui-step-block">
+        <div class="ui-step-title">1. AI Inbox（優先メール抽出ビュー）に切り替える 🆕</div>
+        <div class="ui-step-flow">
+          <span class="ui-path">Gmail 画面左サイドパネル</span>
+          <span class="ui-arrow">▸</span>
+          <span class="ui-path">「Inbox」上にあるキラキラアイコン付き「AI Inbox」をクリック</span>
+        </div>
+        <span class="ui-note"><strong>2026年1月8日に発表・順次展開中</strong>。「Suggested to-dos（要対応タスク）」と「Topics to catch up on（フォロー必要トピック）」の2セクションで構成。通常の受信トレイは残されるため、必要に応じて切り替え可能。</span>
+      </div>
+
+      <div class="ui-step-block">
+        <div class="ui-step-title">2. AI Overviews で自然言語検索する 🆕</div>
+        <div class="ui-step-flow">
+          <span class="ui-path">Gmail 上部の検索バー</span>
+          <span class="ui-arrow">▸</span>
+          <span class="ui-path">「去年の浴室リフォームの見積を出した業者は？」など自然言語入力</span>
+          <span class="ui-arrow">▸</span>
+          <span class="ui-path">検索結果上部に AI 要約が表示</span>
+        </div>
+        <span class="ui-note"><strong>2026年1月8日提供開始</strong>。複数メールを開かずとも、検索結果上部に直接答えが表示されます。Google AI Pro / Ultra 加入者向け先行提供。</span>
+      </div>
+
+      <div class="ui-step-block">
+        <div class="ui-step-title">3. 開いているメール／スレッドを要約する</div>
+        <div class="ui-step-flow">
+          <span class="ui-path">mail.google.com でメール／スレッドを開く</span>
+          <span class="ui-arrow">▸</span>
+          <span class="ui-path">画面右上「Gemini に相談」アイコン</span>
+          <span class="ui-arrow">▸</span>
+          <span class="ui-path">サイドパネルで「このメールを要約」ボタン</span>
+        </div>
+        <span class="ui-note">デフォルトで表示されるため、プロンプト入力なしでクリックだけで要約が生成されます。「小学生でもわかるように」など追加指示も可能。</span>
+      </div>
+
+      <div class="ui-step-block">
+        <div class="ui-step-title">4. メール作成画面で下書きを生成する（Help me write）</div>
+        <div class="ui-step-flow">
+          <span class="ui-path">Gmail 左上「作成」または返信画面</span>
+          <span class="ui-arrow">▸</span>
+          <span class="ui-path">メール本文の上にある「文書作成サポート」アイコン</span>
+          <span class="ui-arrow">▸</span>
+          <span class="ui-path">プロンプト入力 → 挿入</span>
+        </div>
+        <span class="ui-note"><strong>2026年1月8日に全 Gmail ユーザーへ拡張</strong>。具体的な指示（「提案に感謝しつつ来週火曜午前のアポを提案」）のほうが精度が高い。トーン変更（よりフォーマルに／簡潔に）も可能。</span>
+      </div>
+
+      <div class="ui-step-block">
+        <div class="ui-step-title">5. Proofread で校正する（AI Pro / Ultra） 🆕</div>
+        <div class="ui-step-flow">
+          <span class="ui-path">メール作成中</span>
+          <span class="ui-arrow">▸</span>
+          <span class="ui-path">「Proofread」ボタン</span>
+          <span class="ui-arrow">▸</span>
+          <span class="ui-path">文法・トーン・スタイル提案を確認 → 反映</span>
+        </div>
+        <span class="ui-note"><strong>2026年1月8日追加</strong>。Grammarly 系の機能。Google AI Pro / Ultra 加入者向け。</span>
+      </div>
+
+      <div class="ui-step-block">
+        <div class="ui-step-title">6. 過去のメールから情報を横断検索する</div>
+        <div class="ui-step-flow">
+          <span class="ui-path">サイドパネルにプロンプト入力</span>
+        </div>
+        <span class="ui-note">例：「先月と今月のセミナー関連メールを、内容・日時・申込期限でリスト化して」。Gmail 検索結果を読み込んで情報を抽出します。</span>
+      </div>
+
+      <div class="ui-step-block">
+        <div class="ui-step-title">7. ドライブファイルを参照して返信を作成する</div>
+        <div class="ui-step-flow">
+          <span class="ui-path">サイドパネルで「@」を入力</span>
+          <span class="ui-arrow">▸</span>
+          <span class="ui-path">ファイル候補から選択</span>
+          <span class="ui-arrow">▸</span>
+          <span class="ui-path">プロンプトを続けて入力</span>
+        </div>
+        <span class="ui-note">例：「@見積書2026_01 を参照して、この顧客向け提案メールを作って」。ドライブのファイル内容を踏まえた返信が生成されます。</span>
+      </div>
+
+      <div class="ui-step-block">
+        <div class="ui-step-title">8. カレンダー予定を作成する</div>
+        <div class="ui-step-flow">
+          <span class="ui-path">サイドパネルにプロンプト入力</span>
+        </div>
+        <span class="ui-note">例：「明日の正午に昼休みをスケジュールして」「毎週金曜日の午前8時にランニング予定を作成して」。予定作成までは可能ですが、メール本文から完全な日程調整までは苦手。</span>
+      </div>
+
+    </div>
+  </div>
+
+  <h3>Gemini でできること</h3>
+  <div class="capability">
+    <div class="cap-card can">
+      <div class="cap-header">
+        <div class="cap-icon can">＋</div>
+        <div class="cap-title can">できること</div>
+      </div>
+      <ul class="cap-list can">
+        <li><strong>AI Inbox</strong>：要対応タスクとフォロー必要トピックを抽出した優先メールビュー<span class="inline-note">2026年1月8日発表</span></li>
+        <li><strong>AI Overviews in Gmail Search</strong>：自然言語クエリで複数メール横断の答えを直接生成<span class="inline-note">2026年1月8日</span></li>
+        <li><strong>Proofread</strong>：Grammarly 系の校正機能（AI Pro / Ultra 限定）</li>
+        <li><strong>メール・スレッド全体の要約</strong>（ワンクリックで「このメールを要約」）</li>
+        <li>コンテキストに応じた<strong>返信文の下書き生成</strong>（複数候補提示）</li>
+        <li><strong>新規メールの下書き作成</strong>（Help me write — 全ユーザー対応）</li>
+        <li><strong>アクションアイテムの抽出</strong>（ToDo 化）</li>
+        <li>過去メールからの<strong>情報検索</strong>（予約・フライト・荷物など）</li>
+        <li>複雑な条件での<strong>未読メール検索</strong></li>
+        <li><strong>「@」でファイルをタグ付け</strong>し、ドライブのファイルを参照しながら返信作成</li>
+        <li>カレンダーの<strong>予定作成指示</strong></li>
+        <li>ウェブ検索<span class="inline-note">「Google検索を使用」と指示</span>との連携</li>
+        <li>Gmail の使い方に関する<strong>操作方法質問</strong>への回答</li>
+      </ul>
+    </div>
+    <div class="cap-card cannot">
+      <div class="cap-header">
+        <div class="cap-icon cannot">－</div>
+        <div class="cap-title cannot">できないこと・制約</div>
+      </div>
+      <ul class="cap-list cannot">
+        <li>メール本文から<strong>Google Keep のメモ作成</strong>は2026年6月時点でもまだ苦手</li>
+        <li>会議・商談の<strong>日程調整を一気に完結させるのは不得手</strong>（候補日提案までは可）</li>
+        <li>メール本文からの ToDo リスト作成は限定的</li>
+        <li>会話履歴は<strong>ブラウザタブを閉じる／Gemini 終了で失われる</strong>（候補をメールにコピーで保存）</li>
+        <li>スレッド上部のプレビュー型要約は<strong>英語のみ対応</strong><span class="inline-note">明示的に要約を依頼すれば日本語で取得可</span></li>
+        <li><strong>Gmail Live</strong>（音声検索機能）は2026年夏にロールアウト予定<span class="inline-note">2026年6月時点では未提供</span></li>
+        <li>AI Inbox はトラステッドテスター → 段階展開中<span class="inline-note">全ユーザーへの展開は順次</span></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="chat-box">
+    <div class="chat-header">
+      <span class="chat-badge">Gemini Chat</span>
+      <div class="chat-title">サイドパネルのチャットでできること</div>
+    </div>
+    <p style="font-size: 13.5px; color: var(--ink-sub); margin-bottom: 14px;">Gmail のサイドパネルは、<strong>受信トレイ全体を横断する検索アシスタント</strong>としても機能します。メールを開かずとも、送信者や期間を指定した複雑な情報抽出が可能。</p>
+    <div class="chat-ex"><strong>スレッド要約：</strong>「このスレッドの要点を3行でまとめて」</div>
+    <div class="chat-ex"><strong>横断検索：</strong>「先月と今月のセミナー関連メールを、内容・日時・申込期限でリスト化して」</div>
+    <div class="chat-ex"><strong>返信作成：</strong>「このメールに対して、提案に感謝しつつアポを来週火曜午前に提案する返信を作成して」</div>
+    <div class="chat-ex"><strong>ドライブ参照：</strong>「@見積書2026_01 を参照して、この顧客向け提案メールを作って」</div>
+    <div class="chat-ex"><strong>予定抽出：</strong>長いスレッドで「取材はいつ、どこ？」と尋ねて日程情報だけを取得</div>
+  </div>
+
+  <h3>制約・注意事項</h3>
+  <div class="constraint-list">
+    <div class="constraint-row">
+      <div class="cr-label">スレッド要約プレビュー</div>
+      <div class="cr-value">メールスレッドの上部に表示される要約プレビュー機能は<strong>2026年4月時点でも英語のみ</strong>対応。日本語環境では明示的に要約を依頼する必要があります。</div>
+    </div>
+    <div class="constraint-row">
+      <div class="cr-label">苦手なタスク</div>
+      <div class="cr-value">メール内容から<strong>Google Keep のメモ作成・完全な日程調整</strong>をワンアクションで完結することは現時点では苦手。テキスト生成までで、他サービスへの反映は手作業が必要です。</div>
+    </div>
+    <div class="constraint-row">
+      <div class="cr-label">会話履歴の保存</div>
+      <div class="cr-value">ブラウザタブを閉じる・Gemini を閉じると<strong>会話履歴は失われます</strong>。残したい内容は<strong>メール本文にコピー</strong>する運用を推奨。</div>
+    </div>
+    <div class="constraint-row">
+      <div class="cr-label">ウェブ参照の条件</div>
+      <div class="cr-value">ウェブ情報を回答に反映させるには、プロンプトに<strong>「Google 検索を使用して」</strong>などのフレーズを明示する必要があります。</div>
+    </div>
+  </div>
+
+  <div class="summary-box">
+    <p>Gmail の Gemini は<strong>Workspace 連携機能の中で最も完成度が高い</strong>。毎日触れるメール業務で即効性があるため、社員の AI 活用入門としても最適な入り口です。</p>
+  </div>
+</section>
+
+<!-- ============================================================= -->
+<!-- 05 NOTEBOOKLM -->
+<!-- ============================================================= -->
+<section id="s5">
+  <div class="section-head">
+    <div class="section-num">05</div>
+    <span class="section-tag">NOTEBOOKLM</span>
+  </div>
+  <h2>NotebookLM <span class="updated-marker">UPDATED · JUN 2026</span></h2>
+  <p class="lede">ユーザーがアップロードした資料だけを情報源として回答する、独立型の AI リサーチアシスタント。<strong>ハルシネーションのリスクが極めて低い</strong>ことから、社内ナレッジや専門文書の活用に特に適しています。Business Standard には Workspace のコアサービスとして <strong>NotebookLM Plus</strong> が標準付属（追加料金なし）。<strong>2026年5月15日</strong>には Workspace Studio との統合、<strong>2026年5月26日</strong>には Google Drive 同期機能が追加され、ナレッジ基盤としての価値がさらに向上しました。</p>
+
+  <div class="glossary">
+    <strong>ソースベース AI</strong>
+    <div class="def">ユーザーが指定した資料（ソース）だけを読み込んで回答する AI の仕組み。インターネット全体や学習データには頼らないため、企業の機密文書や専門性の高い資料を扱うのに適しています。</div>
+    <div class="ex">例：社内規程 PDF だけをソースにアップし、「休暇取得のルールは？」と質問する</div>
+  </div>
+
+  <h3>Business Standard で利用できる上位枠（NotebookLM Plus）</h3>
+  <p>Business Standard には NotebookLM Plus が標準付属し、無料版と比べて<strong>5倍の利用上限</strong>が解放されます。</p>
+
+  <div class="key-numbers">
+    <div class="kn-card">
+      <div class="kn-label">利用上限</div>
+      <div class="kn-num">5<span class="unit">倍</span></div>
+      <div class="kn-caption">無料版比の各種上限</div>
+    </div>
+    <div class="kn-card">
+      <div class="kn-label">ソースサイズ</div>
+      <div class="kn-num">200<span class="unit">MB</span></div>
+      <div class="kn-caption">1ソース最大<span class="inline-note">または50万語</span></div>
+    </div>
+    <div class="kn-card">
+      <div class="kn-label">対応言語</div>
+      <div class="kn-num">50<span class="unit">+</span></div>
+      <div class="kn-caption">チャット対応言語</div>
+    </div>
+    <div class="kn-card">
+      <div class="kn-label">音声解説</div>
+      <div class="kn-num">80<span class="unit">+</span></div>
+      <div class="kn-caption">対応言語</div>
+    </div>
+    <div class="kn-card">
+      <div class="kn-label">提供開始</div>
+      <div class="kn-num">2025/2</div>
+      <div class="kn-caption">Workspace コアサービス化</div>
+    </div>
+    <div class="kn-card">
+      <div class="kn-label">追加料金</div>
+      <div class="kn-num">¥0</div>
+      <div class="kn-caption">Standard 付属</div>
+    </div>
+  </div>
+
+  <div class="callout info">
+    <div class="c-title">Plus の具体的メリット</div>
+    <p>NotebookLM Plus では、<strong>音声解説・クエリ・ノートブック数・1ノートブックあたりのソース数がすべて5倍</strong>に拡張されます。加えて、<strong>チーム共有ノートブック</strong>・<strong>回答スタイル（文体・長さ）のカスタマイズ</strong>・<strong>利用状況分析</strong>が追加で利用できます。</p>
+  </div>
+
+  <!-- UI STEPS -->
+  <div class="ui-steps">
+    <div class="ui-steps-header">UI 操作手順 — ブラウザ上でどこをクリックするか</div>
+    <div class="ui-steps-body">
+
+      <div class="ui-step-block">
+        <div class="ui-step-title">1. NotebookLM にアクセスしてノートブックを作成する</div>
+        <div class="ui-step-flow">
+          <span class="ui-path">notebooklm.google.com</span>
+          <span class="ui-arrow">▸</span>
+          <span class="ui-path">Google アカウントでログイン</span>
+          <span class="ui-arrow">▸</span>
+          <span class="ui-path">「+ 新規作成」または「新しいノートブック」</span>
+        </div>
+        <span class="ui-note">アカウント右上に「Plus」「Pro」「Ultra」のバッジが表示されていれば上位枠が有効な状態です。</span>
+      </div>
+
+      <div class="ui-step-block">
+        <div class="ui-step-title">2. ソースをアップロードする</div>
+        <div class="ui-step-flow">
+          <span class="ui-path">ノートブック画面左「ソースを追加」</span>
+          <span class="ui-arrow">▸</span>
+          <span class="ui-path">ドラッグ&ドロップ または ファイル選択</span>
+        </div>
+        <span class="ui-note">対応形式：PDF / Google ドキュメント / Google スライド / テキスト / markdown / Web URL / コピーテキスト / YouTube 公開 URL / 音声ファイル / Google スプレッドシート（直接インポート）。<strong>1ソース最大200MB または50万語</strong>。</span>
+      </div>
+
+      <div class="ui-step-block">
+        <div class="ui-step-title">3. Google Drive と継続同期する 🆕</div>
+        <div class="ui-step-flow">
+          <span class="ui-path">ソース欄から Google Docs / Sheets / Slides をインポート</span>
+          <span class="ui-arrow">▸</span>
+          <span class="ui-path">特別な操作なしで継続的に元ファイルと同期</span>
+        </div>
+        <span class="ui-note"><strong>2026年5月26日にロールアウト開始</strong>。Drive 上の元ファイルが更新されると、ノートブック内のソース情報も最新に保たれます。<strong>管理者設定・ユーザー設定は不要</strong>。アクセス権が剥奪された場合はソースもロックされます。</span>
+      </div>
+
+      <div class="ui-step-block">
+        <div class="ui-step-title">4. チャットで質問する（引用付き回答）</div>
+        <div class="ui-step-flow">
+          <span class="ui-path">画面中央下部のチャット欄</span>
+          <span class="ui-arrow">▸</span>
+          <span class="ui-path">質問を入力 → Enter</span>
+        </div>
+        <span class="ui-note">回答中の <span style="background: var(--blue-pale); padding: 1px 5px; border-radius: 2px; font-size: 11px; color: var(--blue);">[1]</span> などの番号をクリックすると、該当ソース箇所にジャンプできます。</span>
+      </div>
+
+      <div class="ui-step-block">
+        <div class="ui-step-title">5. 音声解説（Audio Overviews）を生成する</div>
+        <div class="ui-step-flow">
+          <span class="ui-path">画面右側「Studio」パネル</span>
+          <span class="ui-arrow">▸</span>
+          <span class="ui-path">「音声解説」の「＞」</span>
+          <span class="ui-arrow">▸</span>
+          <span class="ui-path">カスタマイズ（任意）</span>
+          <span class="ui-arrow">▸</span>
+          <span class="ui-path">「生成」ボタン</span>
+        </div>
+        <span class="ui-note">生成前に「セキュリティ面に焦点を当てて」「IT初心者にもわかるように」など指示を入力可能。生成後は「ダウンロード」ボタンで M4A ファイルを保存できます。</span>
+      </div>
+
+      <div class="ui-step-block">
+        <div class="ui-step-title">6. マインドマップ・FAQ・学習ガイドを生成する</div>
+        <div class="ui-step-flow">
+          <span class="ui-path">画面右側「Studio」パネル</span>
+          <span class="ui-arrow">▸</span>
+          <span class="ui-path">「マインドマップ」「FAQ」「ブリーフィング」「学習ガイド」「タイムライン」等を選択</span>
+        </div>
+        <span class="ui-note">各種派生コンテンツがワンクリックで生成できます。生成結果はそのままソースに取り込んで再利用することも可能。</span>
+      </div>
+
+      <div class="ui-step-block">
+        <div class="ui-step-title">7. チームでノートブックを共有する（Plus 限定）</div>
+        <div class="ui-step-flow">
+          <span class="ui-path">ノートブック画面右上「共有」ボタン</span>
+          <span class="ui-arrow">▸</span>
+          <span class="ui-path">メールアドレス入力または「リンクを知っている全員」</span>
+          <span class="ui-arrow">▸</span>
+          <span class="ui-path">「ノートブックすべて」または「チャットのみ」を選択</span>
+        </div>
+        <span class="ui-note">共有ノートブックは <strong>Business Standard 付属の Plus 機能</strong>。組織内でのナレッジ共有基盤として有効です。</span>
+      </div>
+
+      <div class="ui-step-block">
+        <div class="ui-step-title">8. Workspace Studio 内で「Ask NotebookLM」ステップを使う 🆕</div>
+        <div class="ui-step-flow">
+          <span class="ui-path">Workspace Studio で新規ワークフロー作成</span>
+          <span class="ui-arrow">▸</span>
+          <span class="ui-path">「Ask NotebookLM」ステップを追加</span>
+          <span class="ui-arrow">▸</span>
+          <span class="ui-path">対象ノートブックを選択 → 質問プロンプトを入力</span>
+        </div>
+        <span class="ui-note"><strong>2026年5月15日リリース</strong>。社内ノートブックを<strong>AI ナレッジソース</strong>として、ワークフローの一部に組み込み可能。会議議事録から TODO 抽出、新規リードへの定型返信生成などの利用例があります。</span>
+      </div>
+
+    </div>
+  </div>
+
+  <h3>Gemini でできること</h3>
+  <div class="capability">
+    <div class="cap-card can">
+      <div class="cap-header">
+        <div class="cap-icon can">＋</div>
+        <div class="cap-title can">できること</div>
+      </div>
+      <ul class="cap-list can">
+        <li><strong>アップロードした資料だけに基づく回答</strong>（ハルシネーションリスクが非常に低い）</li>
+        <li>PDF・Google ドキュメント・Web URL・YouTube 動画・音声ファイルなど<strong>多様なソース形式</strong>に対応</li>
+        <li>回答には<strong>出典（ソース）への引用リンク</strong>が付く</li>
+        <li><strong>音声解説（Audio Overviews）</strong>：2人の AI ホストが対話形式で資料を解説するポッドキャスト風音声生成<span class="inline-note">80+言語対応</span></li>
+        <li><strong>動画解説（Video Overviews）</strong>：スライド＋ナレーション付き解説動画を生成<span class="inline-note">80+言語、2025年7月末追加</span></li>
+        <li>FAQ・ブリーフィング<span class="inline-note">要点資料</span>・学習ガイド・タイムラインの生成</li>
+        <li><strong>マインドマップ</strong><span class="inline-note">情報を枝分かれ図で視覚化する手法</span>の作成</li>
+        <li>スライド生成機能<span class="inline-note">2026年強化</span></li>
+        <li>Google スプレッドシートの<strong>データ直接インポート</strong></li>
+        <li>作成した<strong>メモを新しいソース</strong>として再利用可能</li>
+        <li>Plus 限定：<strong>チーム共有ノートブック</strong>・回答スタイルのカスタマイズ・利用状況分析</li>
+      </ul>
+    </div>
+    <div class="cap-card cannot">
+      <div class="cap-header">
+        <div class="cap-icon cannot">－</div>
+        <div class="cap-title cannot">できないこと・制約</div>
+      </div>
+      <ul class="cap-list cannot">
+        <li><strong>ソース外の質問には回答不可</strong>（アップしていない情報は答えられない）</li>
+        <li>インタラクティブモード<span class="inline-note">音声解説に会話で参加する機能</span>は<strong>英語のみ対応</strong></li>
+        <li>シネマティックビデオ<span class="inline-note">高品質動画生成（2026年3月4日追加）</span>は<strong>AI Ultra 契約・英語・18歳以上</strong>が条件</li>
+        <li>音声解説の<strong>再生成で以前の音声が上書きされる可能性</strong>あり<span class="inline-note">保存は都度ダウンロード推奨</span></li>
+        <li>AI 生成音声には<strong>漢字の誤読・不自然なイントネーション</strong>が発生することがある</li>
+        <li>ノートブック間の<strong>相互参照は不可</strong>（各ノートブックは独立）</li>
+        <li>エクスポート機能が限定的<span class="inline-note">メモのテキストコピー中心</span></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="chat-box">
+    <div class="chat-header">
+      <span class="chat-badge">Gemini Chat</span>
+      <div class="chat-title">NotebookLM のチャットでできること</div>
+    </div>
+    <p style="font-size: 13.5px; color: var(--ink-sub); margin-bottom: 14px;">NotebookLM のチャットは、他のツールと異なり<strong>「アップした資料」だけを情報源に回答</strong>する特殊な設計。事実確認が容易で、企業利用との親和性が非常に高い。</p>
+    <div class="chat-ex"><strong>引用付き回答：</strong>質問すると回答中に <span style="background: #f0f4fa; padding: 1px 5px; border-radius: 2px; font-size: 11px; color: var(--blue);">[1]</span> などの番号が付き、該当ソース箇所に直接ジャンプできる</div>
+    <div class="chat-ex"><strong>複数資料の横断検索：</strong>「プロジェクト A と B の目的の違いを表にまとめて」</div>
+    <div class="chat-ex"><strong>要約・抽出：</strong>「この議事録の決定事項と TODO をリストアップして」</div>
+    <div class="chat-ex"><strong>アイデア出し：</strong>「このテーマについて読者が知りたそうな疑問を10個挙げて」</div>
+  </div>
+
+  <h3>制約・注意事項</h3>
+  <div class="constraint-list">
+    <div class="constraint-row">
+      <div class="cr-label">ソースサイズ上限</div>
+      <div class="cr-value"><strong>1ソースあたり最大200MB または50万語</strong>。複数の小さなファイルより、整理された大きなファイル1つのほうが管理しやすい傾向。</div>
+    </div>
+    <div class="constraint-row">
+      <div class="cr-label">対応ファイル形式</div>
+      <div class="cr-value">PDF、テキスト、Google ドキュメント / スライド、Web URL、<strong>公開 YouTube 動画URL</strong>、<strong>音声ファイル（MP3/WAV）</strong>、Google スプレッドシート（直接インポート）に対応。</div>
+    </div>
+    <div class="constraint-row">
+      <div class="cr-label">検索精度の傾向</div>
+      <div class="cr-value">NotebookLM は RAG<span class="inline-note">検索拡張生成</span> 方式のため、<strong>ソース数を詰め込みすぎると精度が低下</strong>することがあります。テーマ別にノートブックを分けるのが推奨。</div>
+    </div>
+    <div class="constraint-row">
+      <div class="cr-label">著作権への注意</div>
+      <div class="cr-value">他人が権利を持つ Web 記事や書籍をソースにした<strong>音声解説を SNS や公開ブログで配信する行為は著作権侵害のリスク</strong>あり。社内共有に留めるのが安全。</div>
+    </div>
+    <div class="constraint-row">
+      <div class="cr-label">搭載モデル</div>
+      <div class="cr-value">チャット・分析は <strong>Gemini 2.5 / 3 Flash</strong> が担当。音声・動画生成は別の専用 AI が脚本を元に処理するため、チャット回答と音声のニュアンスが若干異なる場合あり。</div>
+    </div>
+  </div>
+
+  <div class="summary-box">
+    <p>NotebookLM は<strong>「機密情報を扱うリサーチ業務」に特化した AI</strong>。Google Workspace 内の他の Gemini 機能とは設計思想が異なり、ソース外情報を排除する点で唯一無二の価値があります。社内規程・マニュアル・契約書など、誤った情報を混入させたくない業務に最適です。</p>
+  </div>
+</section>
+
+<!-- ============================================================= -->
+<!-- 06 MEET -->
+<!-- ============================================================= -->
+<section id="s6">
+  <div class="section-head">
+    <div class="section-num">06</div>
+    <span class="section-tag">GOOGLE MEET</span>
+  </div>
+  <h2>Google Meet <span class="updated-marker">UPDATED · JUN 2026</span></h2>
+  <p class="lede">会議メモの生成・リアルタイム翻訳字幕・音声/映像品質の向上を担う、オンライン会議の AI コパイロット。<strong>2025年3月12日</strong>に Take notes for me 機能が日本語を含む7言語に対応<span class="inline-note">仏・独・伊・日・韓・ポルトガル・西</span>。<strong>2025年9月</strong>には <strong>Ask Gemini in Meet</strong>（会議中の対話型 AI）が登場し、<strong>2026年5月25日</strong>には UI が大幅改善（プロンプトボックスが画面左下に常時表示）されました。</p>
+
+  <div class="glossary">
+    <strong>Ask Gemini in Meet</strong>
+    <div class="def">会議中に Gemini と対話できる機能。会議の音声字幕、参加者が閲覧権限を持つ Workspace 資料（Docs / Sheets / Slides / Gmail）を参照し、会議の目標確認、決定事項抽出、遅れた参加者への要約提供などに対応。プライベート対話のため他参加者には見えません。</div>
+    <div class="ex">例：30分遅れて参加した会議で「これまでの要点を教えて」と尋ねると、ここまでの議論をまとめて提示</div>
+  </div>
+
+  <div class="glossary">
+    <strong>ここまでの要約（Catch me up）</strong>
+    <div class="def">会議に途中から参加した人向けに、それまでの議論の流れを短くまとめて提示する機能。会議に遅れても状況把握がスムーズになります。</div>
+    <div class="ex">例：30分遅れて参加した会議で、サイドパネルを開けば直前までの決定事項・論点が確認できる</div>
+  </div>
+
+  <div class="tool-hero">
+    <div class="tool-hero-grid">
+      <div class="tool-hero-item">
+        <div class="th-label">主な利用シーン</div>
+        <div class="th-value">社内ミーティングの<strong>議事録作成工数削減</strong>、多言語会議のリアルタイム翻訳、会議の振り返り</div>
+      </div>
+      <div class="tool-hero-item">
+        <div class="th-label">機能起動</div>
+        <div class="th-value">会議画面<strong>右上</strong>の鉛筆アイコン<span class="inline-note">Gemini でメモを生成</span></div>
+      </div>
+      <div class="tool-hero-item">
+        <div class="th-label">日本語対応</div>
+        <div class="th-value"><strong>2025年3月12日</strong>発表<span class="inline-note">展開完了まで15日以上の場合あり</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- UI STEPS -->
+  <div class="ui-steps">
+    <div class="ui-steps-header">UI 操作手順 — ブラウザ上でどこをクリックするか</div>
+    <div class="ui-steps-body">
+
+      <div class="ui-step-block">
+        <div class="ui-step-title">1. Ask Gemini in Meet を使う（会議中の AI 対話） 🆕</div>
+        <div class="ui-step-flow">
+          <span class="ui-path">meet.google.com で会議に参加</span>
+          <span class="ui-arrow">▸</span>
+          <span class="ui-path">画面<strong>左下</strong>のプロンプトボックス<span class="inline-note">2026年5月25日にUI改善</span></span>
+          <span class="ui-arrow">▸</span>
+          <span class="ui-path">質問を入力 → Enter</span>
+        </div>
+        <span class="ui-note"><strong>2025年9月にエンタープライズ向けにリリース、2026年1月21日に Business Standard 含む対応エディションへ拡大</strong>。参加者2人以上で起動<span class="inline-note">主催者がオフ可</span>。会議の目標確認、決定事項抽出、遅れた人の要約取得が可能。<strong>プライベートな対話なので他参加者には見えません</strong>。</span>
+      </div>
+
+      <div class="ui-step-block">
+        <div class="ui-step-title">2. 会議メモ生成（Take notes for me）を開始する</div>
+        <div class="ui-step-flow">
+          <span class="ui-path">meet.google.com で会議に参加</span>
+          <span class="ui-arrow">▸</span>
+          <span class="ui-path">画面右上の鉛筆アイコン「Gemini でメモを生成」</span>
+          <span class="ui-arrow">▸</span>
+          <span class="ui-path">「メモの作成を開始」ボタン</span>
+        </div>
+        <span class="ui-note">機能がオンになると、参加者全員の画面に「AI がメモを取っています」という通知が表示されます。会議終了後、数分以内に主催者のドライブへ Google ドキュメント形式で保存。</span>
+      </div>
+
+      <div class="ui-step-block">
+        <div class="ui-step-title">3. メモ言語を変更する</div>
+        <div class="ui-step-flow">
+          <span class="ui-path">Meet 設定メニュー</span>
+          <span class="ui-arrow">▸</span>
+          <span class="ui-path">「会議の記録」</span>
+          <span class="ui-arrow">▸</span>
+          <span class="ui-path">「会議で話される言語」を選択</span>
+        </div>
+        <span class="ui-note">または、メモ作成開始時に表示される現在の言語をクリックして変更。カレンダー予定側からも事前に設定可能。<strong>一度に1言語のみ対応</strong>。</span>
+      </div>
+
+      <div class="ui-step-block">
+        <div class="ui-step-title">4. メモ作成を一時停止する（機密情報を話す場面で）</div>
+        <div class="ui-step-flow">
+          <span class="ui-path">画面上部の鉛筆アイコン</span>
+          <span class="ui-arrow">▸</span>
+          <span class="ui-path">「メモの作成を一時停止」</span>
+        </div>
+        <span class="ui-note">再開するには同じアイコンから「メモの作成を再開」。機密性の高い議題を話す際に活用してください。</span>
+      </div>
+
+      <div class="ui-step-block">
+        <div class="ui-step-title">5. 生成後の議事録を Gemini で加工する</div>
+        <div class="ui-step-flow">
+          <span class="ui-path">Google ドライブで会議メモドキュメントを開く</span>
+          <span class="ui-arrow">▸</span>
+          <span class="ui-path">画面右上「Gemini に相談」</span>
+          <span class="ui-arrow">▸</span>
+          <span class="ui-path">「報告・相談・アクションアイテムに分けて整理」等のプロンプト入力</span>
+        </div>
+        <span class="ui-note">高度な加工はドキュメント側のサイドパネルで実施するのが効率的です。</span>
+      </div>
+
+      <div class="ui-step-block">
+        <div class="ui-step-title">6. Ask Gemini の履歴を削除する</div>
+        <div class="ui-step-flow">
+          <span class="ui-path">Ask Gemini プロンプトボックス</span>
+          <span class="ui-arrow">▸</span>
+          <span class="ui-path">「その他のオプション」</span>
+          <span class="ui-arrow">▸</span>
+          <span class="ui-path">「履歴をクリア」</span>
+        </div>
+        <span class="ui-note">ブラウザ更新・会議再開・PC オフラインでも履歴が消えるため、重要な内容はコピーして保存してください。</span>
+      </div>
+
+      <div class="ui-step-block">
+        <div class="ui-step-title">7. 背景画像を生成する／スタジオ品質を有効化する</div>
+        <div class="ui-step-flow">
+          <span class="ui-path">会議参加前の設定画面、または会議中「その他のオプション（⋮）」</span>
+          <span class="ui-arrow">▸</span>
+          <span class="ui-path">「視覚効果」</span>
+          <span class="ui-arrow">▸</span>
+          <span class="ui-path">背景生成／照明調整／ノイズキャンセルを選択</span>
+        </div>
+        <span class="ui-note">背景画像はテキストプロンプトから生成可能。照明調整・ノイズキャンセルは AI による品質補正機能。</span>
+      </div>
+
+    </div>
+  </div>
+
+  <h3>Gemini でできること</h3>
+  <div class="capability">
+    <div class="cap-card can">
+      <div class="cap-header">
+        <div class="cap-icon can">＋</div>
+        <div class="cap-title can">できること</div>
+      </div>
+      <ul class="cap-list can">
+        <li><strong>Ask Gemini in Meet</strong>：会議中に AI と対話して目標確認・決定事項抽出・遅れた人向け要約を取得<span class="inline-note">2025年9月リリース、2026年5月25日に UI 改善で左下常時表示</span></li>
+        <li><strong>会議メモの生成</strong>（Gemini でメモを生成 — Take notes for me）</li>
+        <li>会議後、メモを <strong>Google ドキュメント形式で主催者のドライブに保存</strong></li>
+        <li>メモは<strong>カレンダー予定に添付</strong>され、招待者全員に共有可能</li>
+        <li>遅れて参加した人向けの<strong>「ここまでの要約」</strong>表示</li>
+        <li><strong>リアルタイム字幕</strong>と多言語<strong>翻訳字幕</strong>（日本語⇔英語など）</li>
+        <li>メモには「メモ」タブと「文字起こし」タブが生成され、<strong>発言の基になった根拠を確認可能</strong></li>
+        <li>AI による<strong>次のステップ（アクションアイテム）の提案</strong><span class="inline-note">2025年8月7日より日本語等に対応</span></li>
+        <li>テキスト入力からの<strong>背景画像生成</strong></li>
+        <li><strong>スタジオ品質の照明調整</strong>（AI による補正）</li>
+        <li><strong>ノイズキャンセリング</strong>（タイピング音・空調音を除去）</li>
+        <li>メモ生成は<strong>一時停止可能</strong>（機密情報を話す場面で便利）</li>
+        <li>Ask Gemini の会話は<strong>本人のみが閲覧可能</strong>（プライバシー保護）</li>
+      </ul>
+    </div>
+    <div class="cap-card cannot">
+      <div class="cap-header">
+        <div class="cap-icon cannot">－</div>
+        <div class="cap-title cannot">できないこと・制約</div>
+      </div>
+      <ul class="cap-list cannot">
+        <li>一度に<strong>1音声言語のみ</strong>対応（複数言語が飛び交う会議は精度低下）</li>
+        <li>会議主催者が<strong>対応エディションの Workspace を使用している必要あり</strong></li>
+        <li>外部ゲスト<span class="inline-note">Workspaceアカウントなし</span>は<strong>メモ機能を直接利用不可</strong>（主催者が共有する運用）</li>
+        <li>話者分離<span class="inline-note">誰が何を話したか</span>の精度は<strong>専門 AI 議事録ツールに及ばない</strong></li>
+        <li>専門用語・固有名詞・発言者の滑舌により<strong>誤変換が発生</strong>することあり</li>
+        <li>メモは<strong>組織の Meet 保持ポリシーに準拠</strong>（定期削除設定の影響を受ける）</li>
+        <li>Ask Gemini は<strong>ブレイクアウトルーム内では現時点で利用不可</strong></li>
+        <li>Ask Gemini は<strong>参加前の議論内容を回答できない</strong><span class="inline-note">Take notes for me が事前 ON の場合は可</span></li>
+        <li>Ask Gemini の履歴は<strong>ブラウザ更新・会議再開・オフラインで失われる</strong></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="chat-box">
+    <div class="chat-header">
+      <span class="chat-badge">Gemini Chat</span>
+      <div class="chat-title">Meet 内のチャット的活用</div>
+    </div>
+    <p style="font-size: 13.5px; color: var(--ink-sub); margin-bottom: 14px;">Meet 本体にサイドパネル型チャットはありませんが、<strong>生成されたメモを Google ドキュメントで開いた後に Gemini サイドパネル</strong>で高度な加工ができます。</p>
+    <div class="chat-ex"><strong>議事録の再構成：</strong>ドキュメントのサイドパネルで「報告・相談・アクションアイテムに分けて箇条書きで整理して」</div>
+    <div class="chat-ex"><strong>議題別まとめ：</strong>「表形式で、担当者・ステータス・アクションリストに整理して」</div>
+    <div class="chat-ex"><strong>関係者への共有メール：</strong>Gmail サイドパネルで「この議事録を基に、参加者向けの共有メールを作成して」</div>
+    <div class="chat-ex"><strong>ナレッジ化：</strong>複数の議事録を NotebookLM に集約してプロジェクト専用 AI を構築</div>
+  </div>
+
+  <h3>制約・注意事項</h3>
+  <div class="constraint-list">
+    <div class="constraint-row">
+      <div class="cr-label">日本語対応</div>
+      <div class="cr-value"><strong>2025年3月12日</strong>に日本語含む7言語（仏・独・伊・日・韓・ポルトガル・西）へ拡張展開開始。反映まで最大15日以上。アクションアイテム提案の日本語対応は<strong>2025年8月7日</strong>。</div>
+    </div>
+    <div class="constraint-row">
+      <div class="cr-label">主催者要件</div>
+      <div class="cr-value">メモ生成機能を利用するには<strong>会議の主催者が対応エディションの Workspace を使用</strong>している必要があります。参加者だけが対象エディションでも機能しません。</div>
+    </div>
+    <div class="constraint-row">
+      <div class="cr-label">通知と同意</div>
+      <div class="cr-value">機能をオンにすると、会議画面に「AI がメモを取っています」の通知が表示されます。社外の方を招く会議では<strong>事前説明の運用を推奨</strong>。</div>
+    </div>
+    <div class="constraint-row">
+      <div class="cr-label">データ保持</div>
+      <div class="cr-value">メモドキュメントは<strong>組織が設定した Meet の保持ポリシーに準拠</strong>。定期削除設定が有効な場合、該当期間後に削除される可能性があります。</div>
+    </div>
+    <div class="constraint-row">
+      <div class="cr-label">複数言語会議の扱い</div>
+      <div class="cr-value">メモ生成は<strong>一度に1つの音声言語</strong>のみ対応。日英混在の会議では精度が低下するため、言語を統一するか、明確に話者ごとに分けて発言する運用が必要。</div>
+    </div>
+  </div>
+
+  <div class="summary-box">
+    <p>Meet の Gemini は<strong>議事録作成の工数を劇的に削減</strong>します。ただし話者分離や専門用語の精度は完璧ではないため、重要会議では<strong>人による最終確認</strong>を組み込んだ運用設計が前提です。</p>
+  </div>
+</section>
+
+<!-- ============================================================= -->
+<!-- 07 FORMS -->
+<!-- ============================================================= -->
+<section id="s7">
+  <div class="section-head">
+    <div class="section-num">07</div>
+    <span class="section-tag">GOOGLE FORMS</span>
+  </div>
+  <h2>Google Forms <span class="updated-marker">UPDATED · JUN 2026</span></h2>
+  <p class="lede">フォーム作成から回答分析までを支援する AI アンケート設計機能。<strong>2026年2月24日</strong>に自由記述のテキスト定量分析機能が追加され、<strong>2026年4月1日</strong>には Help me create が新たに21言語（合計28言語以上）に対応。Suggest questions も新たに28言語に拡大しました。</p>
+
+  <h3>機能リリースのタイムライン</h3>
+  <div class="key-numbers">
+    <div class="kn-card">
+      <div class="kn-label">回答要約</div>
+      <div class="kn-num">2025<span class="unit">/6/10</span></div>
+      <div class="kn-caption">Summarize responses</div>
+    </div>
+    <div class="kn-card">
+      <div class="kn-label">フォーム生成</div>
+      <div class="kn-num">2025<span class="unit">/6/11</span></div>
+      <div class="kn-caption">Help me create a form</div>
+    </div>
+    <div class="kn-card">
+      <div class="kn-label">質問提案</div>
+      <div class="kn-num">2025<span class="unit">/8/5</span></div>
+      <div class="kn-caption">Suggest questions</div>
+    </div>
+    <div class="kn-card">
+      <div class="kn-label">日本語対応</div>
+      <div class="kn-num">2025<span class="unit">/11</span></div>
+      <div class="kn-caption">Help me create</div>
+    </div>
+    <div class="kn-card">
+      <div class="kn-label">定量分析</div>
+      <div class="kn-num">2026<span class="unit">/2/24</span></div>
+      <div class="kn-caption">テーマ別%＋グラフ化</div>
+    </div>
+    <div class="kn-card">
+      <div class="kn-label">21言語拡大</div>
+      <div class="kn-num">2026<span class="unit">/4/1</span></div>
+      <div class="kn-caption">合計28言語以上 🆕</div>
+    </div>
+    <div class="kn-card">
+      <div class="kn-label">要約の最小要件</div>
+      <div class="kn-num">3<span class="unit">件</span></div>
+      <div class="kn-caption">回答が3件以上で利用可</div>
+    </div>
+    <div class="kn-card">
+      <div class="kn-label">作成効率</div>
+      <div class="kn-num">3<span class="unit">倍</span></div>
+      <div class="kn-caption">手動作成比（Google公式）</div>
+    </div>
+  </div>
+
+  <div class="tool-hero">
+    <div class="tool-hero-grid">
+      <div class="tool-hero-item">
+        <div class="th-label">主な利用シーン</div>
+        <div class="th-value">社内アンケート・顧客満足度調査・イベント出欠フォームの<strong>叩き台作成</strong>、自由記述回答の分析</div>
+      </div>
+      <div class="tool-hero-item">
+        <div class="th-label">機能起動</div>
+        <div class="th-value">空白フォーム選択時の<strong>ポップアップ</strong>、または画面<strong>右上 Gemini アイコン</strong></div>
+      </div>
+      <div class="tool-hero-item">
+        <div class="th-label">対応言語</div>
+        <div class="th-value">28言語以上<span class="inline-note">2026年4月1日に21言語追加</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- UI STEPS -->
+  <div class="ui-steps">
+    <div class="ui-steps-header">UI 操作手順 — ブラウザ上でどこをクリックするか</div>
+    <div class="ui-steps-body">
+
+      <div class="ui-step-block">
+        <div class="ui-step-title">1. フォーム作成サポートで一から生成する（Help me create）</div>
+        <div class="ui-step-flow">
+          <span class="ui-path">forms.google.com</span>
+          <span class="ui-arrow">▸</span>
+          <span class="ui-path">「空白のフォーム」を選択</span>
+          <span class="ui-arrow">▸</span>
+          <span class="ui-path">表示されるポップアップにプロンプト入力</span>
+          <span class="ui-arrow">▸</span>
+          <span class="ui-path">「フォームを作成（Create）」クリック</span>
+        </div>
+        <span class="ui-note">既存フォームからも、画面右上の Gemini アイコンをクリックして呼び出し可能。プロンプトは詳細なほど精度が上がります。</span>
+      </div>
+
+      <div class="ui-step-block">
+        <div class="ui-step-title">2. ドライブの設計図ファイルを参照して生成する</div>
+        <div class="ui-step-flow">
+          <span class="ui-path">事前にスプレッドシートで質問項目・形式・選択肢の一覧を作成</span>
+          <span class="ui-arrow">▸</span>
+          <span class="ui-path">Help me create のプロンプト欄でファイルを参照</span>
+          <span class="ui-arrow">▸</span>
+          <span class="ui-path">「フォームを作成」</span>
+        </div>
+        <span class="ui-note">対応形式：Google ドキュメント／スプレッドシート／スライド／PDF。<strong>意図を100%反映</strong>させたい場合に最も有効な方法。</span>
+      </div>
+
+      <div class="ui-step-block">
+        <div class="ui-step-title">3. 既存フォームに質問を追加提案する（Suggest questions）</div>
+        <div class="ui-step-flow">
+          <span class="ui-path">編集中のフォーム</span>
+          <span class="ui-arrow">▸</span>
+          <span class="ui-path">左下「Suggest questions（質問の提案）」ボタン</span>
+          <span class="ui-arrow">▸</span>
+          <span class="ui-path">提案された質問を選んで挿入</span>
+        </div>
+        <span class="ui-note">既存フォームの内容を読み取り、<strong>2〜4問の関連質問</strong>を提案します。不要なものは挿入せずスキップ可能。</span>
+      </div>
+
+      <div class="ui-step-block">
+        <div class="ui-step-title">4. 回答を要約する（Summarize responses）</div>
+        <div class="ui-step-flow">
+          <span class="ui-path">フォーム編集画面の「回答」タブ</span>
+          <span class="ui-arrow">▸</span>
+          <span class="ui-path">「回答の要約（Summarize responses）」オプション</span>
+          <span class="ui-arrow">▸</span>
+          <span class="ui-path">生成されたサマリーをクリップボードにコピー</span>
+        </div>
+        <span class="ui-note"><strong>回答が3件以上</strong>集まった時点で利用可能。テーマ別に整理されたサマリーがワンクリックで生成されます。</span>
+      </div>
+
+      <div class="ui-step-block">
+        <div class="ui-step-title">5. テキスト回答を定量分析する（2026年2月24日追加）</div>
+        <div class="ui-step-flow">
+          <span class="ui-path">回答タブの自由記述質問</span>
+          <span class="ui-arrow">▸</span>
+          <span class="ui-path">「テーマごとの割合を表示」オプションを有効化</span>
+        </div>
+        <span class="ui-note">自由記述を Gemini がテーマ別に分類し、<strong>回答数と割合をグラフ化</strong>。管理者設定不要で即利用可能。</span>
+      </div>
+
+    </div>
+  </div>
+
+  <h3>Gemini でできること</h3>
+  <div class="capability">
+    <div class="cap-card can">
+      <div class="cap-header">
+        <div class="cap-icon can">＋</div>
+        <div class="cap-title can">できること</div>
+      </div>
+      <ul class="cap-list can">
+        <li><strong>フォーム作成サポート</strong>（Help me create — プロンプトだけでフォーム全体を生成）</li>
+        <li>ドライブのドキュメント / スプレッドシート / スライド / PDF を<strong>参照して質問項目を作成</strong></li>
+        <li>既存フォームへの<strong>質問提案</strong>（Suggest questions — <strong>2〜4問</strong>を関連性高く追加提案）</li>
+        <li>自由記述回答の<strong>要約・感情分析</strong>（Summarize responses — <strong>3件以上</strong>の回答で利用可能）</li>
+        <li><strong>テキスト回答の定量分析</strong><span class="inline-note">2026年2月24日追加</span>：自由記述を「テーマ別の回答数と割合」に分類してグラフ化</li>
+        <li>スプレッドシートに<strong>設計図</strong>（質問・形式・選択肢の一覧）を用意しておけば、それを読み込んで<strong>意図通り精密なフォーム</strong>を生成</li>
+        <li>回答結果の<strong>Gemini サイドパネル（スプレッドシート側）での分析</strong>（属性別の集計・グラフ化）</li>
+      </ul>
+    </div>
+    <div class="cap-card cannot">
+      <div class="cap-header">
+        <div class="cap-icon cannot">－</div>
+        <div class="cap-title cannot">できないこと・制約</div>
+      </div>
+      <ul class="cap-list cannot">
+        <li><strong>複数セクションのフォーム作成は限定的</strong></li>
+        <li><strong>クイズ設定の変更</strong>（採点モードへの切り替え等）には対応していない</li>
+        <li>既存フォームの<strong>大幅編集（構造変更）には非対応</strong></li>
+        <li>生成された質問は<strong>必ず人間によるレビューが必要</strong>（不適切な表現が混入することも）</li>
+        <li>Summarize responses は<strong>3件以上</strong>の回答がないと起動しない</li>
+        <li>一度に大量のセクションを持つ複雑な分岐フォームは<strong>手動設定が基本</strong></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="chat-box">
+    <div class="chat-header">
+      <span class="chat-badge">Prompt-based AI</span>
+      <div class="chat-title">フォーム作成時のプロンプト活用</div>
+    </div>
+    <p style="font-size: 13.5px; color: var(--ink-sub); margin-bottom: 14px;">Forms の Gemini は、他ツールのようなサイドパネル型ではなく<strong>「フォーム作成の入口でプロンプトを入力する」</strong>方式。具体的な概要を書くほど高精度なフォームが生成されます。</p>
+    <div class="chat-ex"><strong>簡易指示：</strong>「2025/12/1 開催の生成AIセミナー事前アンケートを作成したい」</div>
+    <div class="chat-ex"><strong>詳細指示：</strong>「新製品発表会の参加申込フォームを作成。氏名・会社名・役職・メールアドレス・参加希望回（午前/午後）・知ったきっかけ・製品への期待（自由記述）を聞く」</div>
+    <div class="chat-ex"><strong>ドライブ参照：</strong>あらかじめスプレッドシートに質問と選択肢の設計図を作り、それを Gemini に読み込ませて反映</div>
+    <div class="chat-ex"><strong>回答分析（スプレッドシート側）：</strong>「部署ごとの満足度の平均値を算出して棒グラフを作成」「年代別に最も選ばれた希望福利厚生を教えて」</div>
+  </div>
+
+  <h3>制約・注意事項</h3>
+  <div class="constraint-list">
+    <div class="constraint-row">
+      <div class="cr-label">日本語対応の時期</div>
+      <div class="cr-value"><strong>2025年11月</strong>から日本語対応開始。<strong>2026年4月1日</strong>には合計28言語以上に拡大（アラビア語・中国語・ヘブライ語・ヒンディー語・ベトナム語等を新規追加）。それ以前はアカウントの言語設定を英語に変更する必要がありましたが、現在は日本語のまま利用可能。</div>
+    </div>
+    <div class="constraint-row">
+      <div class="cr-label">回答要約の利用条件</div>
+      <div class="cr-value">Summarize responses 機能は<strong>回答が3件以上</strong>集まった時点で利用可能。少数回答では起動しないため、配布開始直後は手動で回答を確認する必要があります。</div>
+    </div>
+    <div class="constraint-row">
+      <div class="cr-label">テキスト定量分析</div>
+      <div class="cr-value"><strong>2026年2月24日</strong>発表の新機能。管理者設定を必要とせず、<strong>Business Standard / Plus、Enterprise、AI Ultra Access、Google AI Pro for Education</strong>等で順次提供中。</div>
+    </div>
+    <div class="constraint-row">
+      <div class="cr-label">生成結果の品質</div>
+      <div class="cr-value">生成されたフォームは<strong>あくまで下書き</strong>。目的とのズレ・不適切表現・論理矛盾がないか、<strong>公開前に必ず人が確認</strong>する運用が不可欠。</div>
+    </div>
+    <div class="constraint-row">
+      <div class="cr-label">精度向上のコツ</div>
+      <div class="cr-value">曖昧な指示（「顧客調査」等）より、<strong>対象・目的・聞きたい項目を具体化</strong>したプロンプトを使うこと。スプレッドシートに設計図を用意して参照させる方法がもっとも精度が高い。</div>
+    </div>
+  </div>
+
+  <div class="summary-box">
+    <p>Forms の Gemini は<strong>「アンケート設計の骨子を数秒で作る」</strong>ことに特化。従来フォーム1本に約1時間かかっていた作業を数分に短縮でき、意図通りの精密なフォーム作成には<strong>設計図の事前用意</strong>が効果的です。</p>
+  </div>
+</section>
+
+<!-- ============================================================= -->
+<!-- FOOTER -->
+<!-- ============================================================= -->
+<footer>
+  <strong>主要参照元</strong>
+  <ul class="sources">
+    <li>Google Workspace Admin「Google Workspace with Gemini」</li>
+    <li>Google Workspace Admin「AI Ultra Access / AI Expanded Access」</li>
+    <li>Google 公式ブログ「Workspace Intelligence」（2026年4月22日）</li>
+    <li>Google Workspace Updates「Form creation with Gemini in more languages」（2026年4月1日）</li>
+    <li>Google Workspace Updates「New Gemini capabilities in Google Docs」（2026年4月22日）</li>
+    <li>Google Workspace Updates「Custom instructions for Gemini in Docs」（2026年5月4日）</li>
+    <li>Google Workspace Updates「Ask NotebookLM step in Workspace Studio」（2026年5月15日）</li>
+    <li>Google Workspace Updates「Automatic Drive syncing in NotebookLM」（2026年5月26日）</li>
+    <li>Google Workspace Updates「Ask Gemini in Meet UI relocation」（2026年5月25日）</li>
+    <li>Google Workspace Updates「Anomaly detection in Connected Sheets」（2026年5月29日）</li>
+    <li>Google I/O 2026 keynote (Spark / Omni / Gemini 3.5 Flash / Daily Brief)</li>
+    <li>Google Cloud Next 2026 wrap-up (Sheets Canvas / Ask Gemini in Chat)</li>
+    <li>Google Workspace Updates「Take notes for me in 7 additional languages」（2025年3月12日）</li>
+    <li>Google Meet ヘルプ「Ask Gemini in Google Meet」</li>
+    <li>NotebookLM ヘルプ「Use NotebookLM with work account」「Source limits」</li>
+    <li>窓の杜・Impress Watch・MiraLabAI 等の日本語報道</li>
+  </ul>
+  <div class="footer-meta">
+    <span>Edition No. 04 — 2026/06/13 Fact-Checked · Browser Only</span>
+    <span>Prepared by AI Labo</span>
+  </div>
+</footer>
+
+</div>
+</body>
+</html>
